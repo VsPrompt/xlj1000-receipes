@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A fudgy purple sweet potato brownie made with almond flour, cacao, European butter and allulose.">
+<title>Purple Sweet Potato Brownies</title>
+<style>
+:root{
+  --ink:#282334;--muted:#706a7a;--plum:#512b70;--purple:#8052a0;
+  --lavender:#f1eaf6;--cream:#fffdf9;--line:#e8e0eb;--gold:#d6a95f;
+  --shadow:0 16px 45px rgba(55,32,70,.09);--radius:20px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#f8f5f8;color:var(--ink);font:16px/1.65 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+a{color:var(--plum);text-underline-offset:3px}
+.hero{background:linear-gradient(130deg,#2f1b43,#633b7c 58%,#9a6eaa);color:#fff;padding:clamp(42px,7vw,82px) 22px 64px}
+.wrap{width:min(1080px,calc(100% - 36px));margin:auto}
+.eyebrow{text-transform:uppercase;letter-spacing:.16em;font-size:.75rem;font-weight:750;color:#e8d8ef}
+h1{font-family:Georgia,serif;font-weight:500;line-height:1.06;font-size:clamp(2.6rem,7vw,5rem);max-width:760px;margin:14px 0}
+.hero p{max-width:650px;color:#f1e8f5;font-size:1.08rem;margin:18px 0 0}
+.pills{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.pill{border:1px solid #ffffff55;border-radius:999px;padding:7px 13px;font-size:.88rem;color:#fff;background:#ffffff12}
+main{padding:0 0 64px}
+.overview{display:grid;grid-template-columns:1.3fr 1fr;gap:18px;margin-top:-28px;position:relative}
+.panel,.section{background:var(--cream);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+.panel{padding:22px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.stat{padding:14px 12px;background:var(--lavender);border-radius:14px}
+.stat strong{display:block;color:var(--plum);font-size:1.35rem}
+.stat span{font-size:.8rem;color:var(--muted)}
+.panel h2,.section h2{font-family:Georgia,serif;font-size:1.65rem;font-weight:500;margin:0 0 12px}
+.note{color:var(--muted);font-size:.93rem;margin:0}
+.content{display:grid;grid-template-columns:.9fr 1.1fr;gap:20px;margin-top:24px;align-items:start}
+.section{padding:26px;margin-bottom:20px}
+.section h3{font-size:1.02rem;margin:22px 0 8px;color:var(--plum)}
+ul,ol{padding-left:1.25rem;margin:10px 0}
+li{padding:4px 0 4px 3px}
+.ingredient-list li::marker{color:var(--purple)}
+.step{padding:0 0 16px 0;margin:0 0 16px;border-bottom:1px solid var(--line)}
+.step:last-child{border:0;margin:0;padding:0}
+.step b{color:var(--plum)}
+.tip{background:#f4eef7;border-left:4px solid var(--purple);padding:13px 16px;border-radius:0 12px 12px 0;margin:16px 0;color:#51465a}
+.nutrition{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}
+.nutrient{background:#f6f1f7;border-radius:12px;padding:12px;text-align:center}
+.nutrient strong{display:block;font-size:1.15rem;color:var(--plum)}
+.nutrient span{font-size:.78rem;color:var(--muted)}
+.small{font-size:.86rem;color:var(--muted)}
+footer{padding:28px 0 10px;color:var(--muted);font-size:.88rem}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+button{border:0;border-radius:999px;padding:10px 16px;background:#fff;color:var(--plum);font-weight:700;cursor:pointer}
+button:hover{background:#f0e6f5}
+@media(max-width:760px){.overview,.content{grid-template-columns:1fr}.overview{margin-top:-20px}.nutrition{grid-template-columns:repeat(2,1fr)}}
+@media print{body{background:#fff}.hero{padding:25px;color:#000;background:#fff;border-bottom:2px solid #512b70}.hero p,.eyebrow{color:#444}.pill{color:#333;border-color:#aaa}.overview{margin-top:15px}.panel,.section{box-shadow:none;break-inside:avoid}.toolbar{display:none}.wrap{width:100%}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Small-batch baking · Naturally purple</div>
+    <h1>Purple Sweet Potato Brownies</h1>
+    <p>Deep cacao flavor, a soft fudgy center and a vivid violet hue. Steamed purple sweet potato creates moisture and structure, so this version needs no eggs or added flour beyond almond flour.</p>
+    <div class="pills">
+      <span class="pill">Gluten-free ingredients</span><span class="pill">No refined sugar</span><span class="pill">Egg-free</span><span class="pill">Vitamix + Instant Pot</span>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <div class="overview">
+    <section class="panel">
+      <h2>At a glance</h2>
+      <div class="stats">
+        <div class="stat"><strong>20 min</strong><span>Prep</span></div>
+        <div class="stat"><strong>25–32 min</strong><span>Convection bake</span></div>
+        <div class="stat"><strong>16</strong><span>Small squares</span></div>
+      </div>
+      <p class="note" style="margin-top:14px">Plus about 10–15 minutes to steam the potato under pressure and at least 1 hour to cool and set.</p>
+    </section>
+    <section class="panel">
+      <h2>Texture & flavor</h2>
+      <p class="note">Expect a dense, moist, truffle-like brownie rather than a light, cakey brownie. The sweet potato flavor is subtle under the cacao; allulose gives sweetness and helps keep the crumb moist.</p>
+      <div class="toolbar"><button onclick="window.print()">Print recipe</button></div>
+    </section>
+  </div>
+
+  <div class="content">
+    <div>
+      <section class="section">
+        <h2>Ingredients</h2>
+        <p class="small">For one 8 × 8 in (20 × 20 cm) pan · 16 small brownies</p>
+        <ul class="ingredient-list">
+          <li><b>300 g</b> cooked, peeled purple sweet potato (about 400–450 g raw, depending on size)</li>
+          <li><b>120 g</b> finely ground blanched almond flour</li>
+          <li><b>45 g</b> unsweetened cacao powder</li>
+          <li><b>100 g</b> European-style butter, melted</li>
+          <li><b>120 g</b> granulated or powdered allulose, adjusted to taste</li>
+          <li><b>1–2 tbsp</b> water or unsweetened milk, only if needed to blend</li>
+        </ul>
+        <div class="tip"><b>Optional pantry additions:</b> ¼ tsp fine salt and 1 tsp vanilla extract. They improve flavor but are not required for the five-ingredient base.</div>
+      </section>
+
+      <section class="section">
+        <h2>Equipment</h2>
+        <ul>
+          <li>Instant Pot with steamer basket and trivet</li>
+          <li>Vitamix blender</li>
+          <li>8 × 8 in baking pan, parchment paper</li>
+          <li>Convection oven and cooling rack</li>
+          <li>Kitchen scale for best consistency</li>
+        </ul>
+      </section>
+
+      <section class="section">
+        <h2>Estimated nutrition</h2>
+        <p class="small">Approximate values per brownie, based on 16 pieces and typical ingredient data.</p>
+        <div class="nutrition">
+          <div class="nutrient"><strong>113</strong><span>Calories</span></div>
+          <div class="nutrient"><strong>9 g</strong><span>Total fat</span></div>
+          <div class="nutrient"><strong>2.5 g</strong><span>Protein</span></div>
+          <div class="nutrient"><strong>14–15 g</strong><span>Total carbs</span></div>
+          <div class="nutrient"><strong>2–2.5 g</strong><span>Fiber</span></div>
+          <div class="nutrient"><strong>~7.5 g</strong><span>Allulose</span></div>
+          <div class="nutrient"><strong>~4–5 g</strong><span>Net carbs*</span></div>
+          <div class="nutrient"><strong>~2 g</strong><span>Sugars</span></div>
+        </div>
+        <p class="small" style="margin-top:12px">*Net-carb estimate subtracts fiber and allulose from total carbohydrate. Nutrition varies by sweet-potato variety, almond flour brand, butter and allulose formulation. Allulose is included in total carbohydrate in some nutrition databases/labels but contributes very little energy.</p>
+      </section>
+    </div>
+
+    <div>
+      <section class="section">
+        <h2>Instructions</h2>
+        <div class="step">
+          <h3>1 · Steam the purple sweet potato</h3>
+          <ol>
+            <li>Scrub the potatoes. Leave them whole or cut into large, even chunks; peeling after steaming helps retain moisture.</li>
+            <li>Add 1 cup (240 ml) water to the Instant Pot. Set the trivet and steamer basket inside, keeping the potatoes above the water.</li>
+            <li>Pressure cook on <b>High for 10–12 minutes</b> for medium whole potatoes, or 7–9 minutes for 1½-inch chunks. Allow a 5-minute natural release, then carefully release remaining pressure.</li>
+            <li>Check with a knife: it should slide through easily. Drain, cool until safe to handle, peel, and weigh out 300 g.</li>
+          </ol>
+        </div>
+        <div class="step">
+          <h3>2 · Make a smooth puree in the Vitamix</h3>
+          <ol>
+            <li>Put the warm sweet potato in the Vitamix. Blend on low, using the tamper, then increase speed until very smooth.</li>
+            <li>Add only 1 tablespoon water if the mixture will not move; keep the puree thick. Measure 300 g for the recipe.</li>
+          </ol>
+        </div>
+        <div class="step">
+          <h3>3 · Prepare the batter</h3>
+          <ol>
+            <li>Preheat the convection oven to <b>325°F (163°C)</b>. Line an 8 × 8 in pan with parchment, leaving overhang for lifting.</li>
+            <li>Melt the butter and let it cool slightly. In a bowl, whisk together almond flour, cacao and allulose to remove lumps.</li>
+            <li>Stir the melted butter into the sweet-potato puree. Fold in the dry ingredients until evenly combined. The batter should be thick and spreadable; if it is crumbly, add water 1 teaspoon at a time.</li>
+          </ol>
+        </div>
+        <div class="step">
+          <h3>4 · Bake</h3>
+          <ol>
+            <li>Spread batter evenly in the prepared pan and smooth the top. It will not rise much.</li>
+            <li>Bake for <b>25–32 minutes</b>. The edges should look set and the center should be moist but not liquid. A toothpick should come out with damp crumbs, not wet batter.</li>
+            <li>Allulose browns readily, so avoid overbaking. If the top darkens too quickly, loosely tent with foil.</li>
+          </ol>
+        </div>
+        <div class="step">
+          <h3>5 · Cool, set and slice</h3>
+          <ol>
+            <li>Cool completely in the pan, then refrigerate for at least 1 hour for the cleanest slices and fudgiest texture.</li>
+            <li>Lift out using the parchment and cut into 16 squares with a warm, clean knife.</li>
+          </ol>
+        </div>
+        <div class="tip"><b>Important texture note:</b> This egg-free recipe relies on the sweet potato starch and almond flour for structure. It will be softer when warm and firms as it cools. For a less dense brownie, use a slightly larger pan and begin checking a few minutes earlier.</div>
+      </section>
+
+      <section class="section">
+        <h2>Storage</h2>
+        <ul>
+          <li><b>Refrigerator:</b> Store airtight for up to 5 days. The chilled texture is especially fudgy.</li>
+          <li><b>Freezer:</b> Freeze individually wrapped squares for up to 2 months; thaw in the refrigerator.</li>
+          <li><b>Serving:</b> Let a chilled brownie stand at room temperature for 10 minutes, or warm briefly for a softer center.</li>
+        </ul>
+      </section>
+    </div>
+  </div>
+
+  <section class="section">
+    <h2>Recipe source & nutrition references</h2>
+    <p>This is an original recipe formulation generated for this request from the listed ingredients and equipment; it is not copied from a published brownie recipe. Nutrition figures are estimates, not laboratory analysis.</p>
+    <ul>
+      <li><a href="https://fdc.nal.usda.gov/" target="_blank" rel="noopener noreferrer">USDA FoodData Central</a> — reference database for ingredient nutrient values.</li>
+      <li><a href="https://www.fda.gov/food/food-additives-petitions/additional-information-about-high-intensity-sweeteners-permitted-use-food-united-states" target="_blank" rel="noopener noreferrer">U.S. FDA: Additional information about sweeteners</a> — background on sweeteners and labeling.</li>
+    </ul>
+    <p class="small">Pressure-cooking time is a practical starting point; potato size and variety affect the time needed. Follow your Instant Pot manual for safe operation and minimum liquid requirements.</p>
+  </section>
+  <footer>
+    <p> Purple Sweet Potato Brownies · Homemade recipe · Designed for browser viewing and printing</p>
+  </footer>
+</main>
+</body>
+</html>

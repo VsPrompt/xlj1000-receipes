@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Baked Pink Salmon Burger Patties</title>
+  <style>
+    :root {
+      --bg-color: #f8fafc;
+      --card-bg: #ffffff;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --accent: #e11d48;
+      --accent-soft: #fff1f2;
+      --border: #e2e8f0;
+      --shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 8px 10px -6px rgba(15, 23, 42, 0.04);
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-main);
+      line-height: 1.6;
+      padding: 2rem 1rem;
+    }
+
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    header {
+      background: linear-gradient(135deg, #be123c 0%, #f43f5e 100%);
+      color: #ffffff;
+      padding: 2.5rem 2rem;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.2);
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-bottom: 0.75rem;
+    }
+
+    h1 {
+      font-size: 2rem;
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 0.5rem;
+    }
+
+    .subtitle {
+      font-size: 1.05rem;
+      opacity: 0.92;
+      max-width: 600px;
+    }
+
+    .meta-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 1rem;
+      padding: 1.25rem 2rem;
+      background: var(--accent-soft);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .meta-item {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .meta-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent);
+    }
+
+    .meta-value {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    main {
+      padding: 2rem;
+    }
+
+    .grid-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2.25rem;
+    }
+
+    @media (min-width: 700px) {
+      .grid-layout {
+        grid-template-columns: 1fr 1.45fr;
+      }
+    }
+
+    h2 {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 1rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 2px solid var(--accent-soft);
+    }
+
+    .ingredient-list {
+      list-style: none;
+    }
+
+    .ingredient-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.65rem;
+      padding: 0.6rem 0;
+      border-bottom: 1px dashed var(--border);
+      font-size: 0.98rem;
+    }
+
+    .ingredient-list li:last-child {
+      border-bottom: none;
+    }
+
+    .ingredient-list input[type="checkbox"] {
+      margin-top: 0.3rem;
+      accent-color: var(--accent);
+      width: 1.05rem;
+      height: 1.05rem;
+      cursor: pointer;
+    }
+
+    .optional-tag {
+      font-size: 0.75rem;
+      background: #f1f5f9;
+      color: var(--text-muted);
+      padding: 0.1rem 0.45rem;
+      border-radius: 4px;
+      font-weight: 600;
+      margin-left: 0.3rem;
+    }
+
+    .instructions-list {
+      list-style: none;
+      counter-reset: step-counter;
+    }
+
+    .instructions-list li {
+      counter-increment: step-counter;
+      position: relative;
+      padding-left: 2.5rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .instructions-list li::before {
+      content: counter(step-counter);
+      position: absolute;
+      left: 0;
+      top: 0.1rem;
+      width: 1.75rem;
+      height: 1.75rem;
+      background: var(--accent);
+      color: #ffffff;
+      border-radius: 50%;
+      font-size: 0.85rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .step-title {
+      font-weight: 700;
+      display: block;
+      margin-bottom: 0.15rem;
+    }
+
+    .nutrition-section {
+      margin-top: 2.25rem;
+      padding-top: 1.75rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .nutrition-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+      gap: 0.85rem;
+      margin-top: 0.75rem;
+    }
+
+    .nutrient-card {
+      background: var(--bg-color);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.9rem 0.75rem;
+      text-align: center;
+    }
+
+    .nutrient-value {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .nutrient-label {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .tip-box {
+      margin-top: 1.5rem;
+      background: #f8fafc;
+      border-left: 4px solid var(--accent);
+      padding: 1rem 1.25rem;
+      border-radius: 0 8px 8px 0;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    footer {
+      text-align: center;
+      padding: 1.25rem;
+      background: var(--bg-color);
+      border-top: 1px solid var(--border);
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <span class="badge">Oven-Baked &bull; Pantry-Friendly</span>
+      <h1>Baked Pink Salmon Burger Patties</h1>
+      <p class="subtitle">Tender, golden-baked salmon patties made with simple pantry staples and optional cassava flour for extra structure.</p>
+    </header>
+
+    <div class="meta-bar">
+      <div class="meta-item">
+        <span class="meta-label">Prep Time</span>
+        <span class="meta-value">10 mins</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Bake Time</span>
+        <span class="meta-value">15–20 mins</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Total Time</span>
+        <span class="meta-value">25–30 mins</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Yield</span>
+        <span class="meta-value">4 Patties</span>
+      </div>
+    </div>
+
+    <main>
+      <div class="grid-layout">
+        <section>
+          <h2>Ingredients</h2>
+          <ul class="ingredient-list">
+            <li>
+              <input type="checkbox" id="ing1">
+              <label for="ing1"><strong>1 can (14.75 oz)</strong> pink salmon, thoroughly drained and flaked</label>
+            </li>
+            <li>
+              <input type="checkbox" id="ing2">
+              <label for="ing2"><strong>2 large</strong> eggs, lightly beaten</label>
+            </li>
+            <li>
+              <input type="checkbox" id="ing3">
+              <label for="ing3"><strong>2 tbsp</strong> mayonnaise</label>
+            </li>
+            <li>
+              <input type="checkbox" id="ing4">
+              <label for="ing4"><strong>3 tbsp</strong> cassava flour <span class="optional-tag">Optional</span></label>
+            </li>
+            <li>
+              <input type="checkbox" id="ing5">
+              <label for="ing5"><strong>1/2 tsp</strong> garlic powder <span class="optional-tag">Optional</span></label>
+            </li>
+            <li>
+              <input type="checkbox" id="ing6">
+              <label for="ing6"><strong>1/2 tsp</strong> onion powder <span class="optional-tag">Optional</span></label>
+            </li>
+            <li>
+              <input type="checkbox" id="ing7">
+              <label for="ing7"><strong>1/2 tsp</strong> paprika <span class="optional-tag">Optional</span></label>
+            </li>
+            <li>
+              <input type="checkbox" id="ing8">
+              <label for="ing8"><strong>1/4 tsp</strong> salt &amp; <strong>1/4 tsp</strong> black pepper, to taste <span class="optional-tag">Optional</span></label>
+            </li>
+          </ul>
+        </section>
+
+        <section>
+          <h2>Instructions</h2>
+          <ol class="instructions-list">
+            <li>
+              <span class="step-title">Preheat &amp; Prep Pan</span>
+              Preheat your oven to 400&deg;F (200&deg;C). Line a baking sheet with parchment paper or lightly grease it to prevent sticking.
+            </li>
+            <li>
+              <span class="step-title">Drain &amp; Flake Salmon</span>
+              Open the can of pink salmon and drain all liquid thoroughly, pressing gently with a fork. Flake the salmon into a medium mixing bowl, removing any large skin or bones if preferred (or mash soft bones for extra calcium).
+            </li>
+            <li>
+              <span class="step-title">Mix Binder &amp; Seasonings</span>
+              Add the beaten eggs, mayonnaise, cassava flour (if using), paprika, garlic powder, onion powder, salt, and pepper to the bowl. Mix gently until evenly combined without over-mashing.
+            </li>
+            <li>
+              <span class="step-title">Shape into Patties</span>
+              Divide the mixture into 4 equal portions and shape each into a compact burger patty about 1/2-inch thick. Place them evenly spaced on the prepared baking sheet.
+            </li>
+            <li>
+              <span class="step-title">Bake Until Golden</span>
+              Bake for 15–20 minutes, gently flipping halfway through at the 10-minute mark, until the patties are firm, heated through, and lightly golden on the outside.
+            </li>
+            <li>
+              <span class="step-title">Rest &amp; Serve</span>
+              Let the patties rest for 2–3 minutes on the pan to set before serving on burger buns, over greens, or with your favorite dipping sauce.
+            </li>
+          </ol>
+        </section>
+      </div>
+
+      <section class="nutrition-section">
+        <h2>Estimated Nutrition (Per Patty)</h2>
+        <div class="nutrition-grid">
+          <div class="nutrient-card">
+            <div class="nutrient-value">235</div>
+            <div class="nutrient-label">Calories</div>
+          </div>
+          <div class="nutrient-card">
+            <div class="nutrient-value">24g</div>
+            <div class="nutrient-label">Protein</div>
+          </div>
+          <div class="nutrient-card">
+            <div class="nutrient-value">12g</div>
+            <div class="nutrient-label">Fat</div>
+          </div>
+          <div class="nutrient-card">
+            <div class="nutrient-value">6g</div>
+            <div class="nutrient-label">Carbs</div>
+          </div>
+          <div class="nutrient-card">
+            <div class="nutrient-value">1g</div>
+            <div class="nutrient-label">Fiber</div>
+          </div>
+          <div class="nutrient-card">
+            <div class="nutrient-value">490mg</div>
+            <div class="nutrient-label">Sodium</div>
+          </div>
+        </div>
+        <div class="tip-box">
+          <strong>Ingredient Note:</strong> Nutrition values include all listed ingredients (including 3 tbsp cassava flour). Omitting cassava flour reduces carbohydrates to ~1g and calories to ~210 kcal per patty while keeping the patties firmly bound by the eggs.
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      Baked Pink Salmon Burger Patties &bull; Self-Contained Printable &amp; Browser-Ready Recipe Card
+    </footer>
+  </div>
+</body>
+</html>

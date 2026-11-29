@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Keto C8/C10 MCT Oil Mayonnaise Recipe</title>
+  <style>
+    :root {
+      --bg: #f8f7f4;
+      --surface: #ffffff;
+      --surface-alt: #f2efe9;
+      --text: #1f2421;
+      --text-muted: #5a635e;
+      --accent: #2c6e49;
+      --accent-light: #e8f3ec;
+      --accent-warm: #d97706;
+      --accent-warm-light: #fef3c7;
+      --border: #e2dfd7;
+      --radius: 14px;
+      --shadow: 0 8px 24px rgba(31, 36, 33, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 2rem 1rem 4rem;
+    }
+
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+    }
+
+    header.hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2.25rem;
+      box-shadow: var(--shadow);
+      margin-bottom: 1.5rem;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .badge {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+      background: var(--accent-light);
+      color: var(--accent);
+    }
+
+    .badge.warm {
+      background: var(--accent-warm-light);
+      color: var(--accent-warm);
+    }
+
+    h1 {
+      font-size: clamp(1.75rem, 3.5vw, 2.4rem);
+      line-height: 1.2;
+      margin-bottom: 0.75rem;
+      color: var(--text);
+    }
+
+    .subtitle {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      max-width: 68ch;
+      margin-bottom: 1.75rem;
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 1rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .meta-item {
+      background: var(--surface-alt);
+      padding: 0.9rem 1rem;
+      border-radius: 10px;
+    }
+
+    .meta-label {
+      display: block;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      font-weight: 600;
+      margin-bottom: 0.2rem;
+    }
+
+    .meta-value {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.55fr;
+      gap: 1.5rem;
+      align-items: start;
+    }
+
+    @media (max-width: 780px) {
+      .main-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.75rem;
+      box-shadow: var(--shadow);
+      margin-bottom: 1.5rem;
+    }
+
+    h2 {
+      font-size: 1.25rem;
+      margin-bottom: 1rem;
+      padding-bottom: 0.6rem;
+      border-bottom: 2px solid var(--surface-alt);
+      color: var(--text);
+    }
+
+    h3 {
+      font-size: 1rem;
+      margin: 1rem 0 0.4rem;
+      color: var(--accent);
+    }
+
+    .ingredient-group-title {
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      font-weight: 700;
+      margin: 1.1rem 0 0.5rem;
+    }
+
+    .ingredient-list {
+      list-style: none;
+    }
+
+    .ingredient-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.65rem;
+      padding: 0.55rem 0;
+      border-bottom: 1px dashed var(--border);
+      font-size: 0.96rem;
+    }
+
+    .ingredient-list li:last-child {
+      border-bottom: none;
+    }
+
+    .ingredient-list input[type="checkbox"] {
+      margin-top: 0.3rem;
+      accent-color: var(--accent);
+      width: 16px;
+      height: 16px;
+      cursor: pointer;
+    }
+
+    .tag-core {
+      font-size: 0.72rem;
+      font-weight: 700;
+      background: var(--accent-light);
+      color: var(--accent);
+      padding: 0.12rem 0.45rem;
+      border-radius: 4px;
+      margin-left: 0.35rem;
+      vertical-align: middle;
+    }
+
+    .tag-optional {
+      font-size: 0.72rem;
+      font-weight: 600;
+      background: var(--surface-alt);
+      color: var(--text-muted);
+      padding: 0.12rem 0.45rem;
+      border-radius: 4px;
+      margin-left: 0.35rem;
+      vertical-align: middle;
+    }
+
+    .steps-list {
+      list-style: none;
+      counter-reset: step-counter;
+    }
+
+    .steps-list li {
+      counter-increment: step-counter;
+      position: relative;
+      padding-left: 2.6rem;
+      margin-bottom: 1.35rem;
+    }
+
+    .steps-list li:last-child {
+      margin-bottom: 0;
+    }
+
+    .steps-list li::before {
+      content: counter(step-counter);
+      position: absolute;
+      left: 0;
+      top: 0.05rem;
+      width: 1.85rem;
+      height: 1.85rem;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .step-title {
+      font-weight: 700;
+      display: block;
+      margin-bottom: 0.25rem;
+      color: var(--text);
+    }
+
+    .device-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin-top: 0.75rem;
+    }
+
+    @media (max-width: 560px) {
+      .device-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .device-box {
+      background: var(--surface-alt);
+      border-radius: 10px;
+      padding: 1rem;
+      border-left: 4px solid var(--accent);
+    }
+
+    .device-box.secondary {
+      border-left-color: var(--accent-warm);
+    }
+
+    .device-box strong {
+      display: block;
+      font-size: 0.98rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .device-box p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .nutrition-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 0.5rem;
+      font-size: 0.92rem;
+    }
+
+    .nutrition-table th,
+    .nutrition-table td {
+      padding: 0.6rem 0.5rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nutrition-table th {
+      color: var(--text-muted);
+      font-weight: 600;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+    }
+
+    .nutrition-table td:last-child,
+    .nutrition-table th:last-child {
+      text-align: right;
+      font-weight: 700;
+    }
+
+    .callout {
+      background: var(--accent-warm-light);
+      border: 1px solid #fcd34d;
+      border-radius: 10px;
+      padding: 1rem 1.15rem;
+      font-size: 0.92rem;
+      margin-top: 1rem;
+    }
+
+    .callout strong {
+      color: #92400e;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.84rem;
+      margin-top: 2rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border);
+    }
+
+    @media print {
+      body {
+        background: #fff;
+        padding: 0;
+      }
+      .card, header.hero {
+        box-shadow: none;
+        border: 1px solid #ccc;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <div class="badge-row">
+        <span class="badge">Keto &amp; Low-Carb</span>
+        <span class="badge">Zero Cooking Required</span>
+        <span class="badge warm">2 Core Ingredients</span>
+      </div>
+      <h1>Creamy C8/C10 MCT Oil Mayonnaise</h1>
+      <p class="subtitle">
+        A fast, foolproof emulsion built around C8/C10 MCT oil and large eggs. Ready in under 3 minutes with no stovetop heating required.
+      </p>
+      <div class="meta-grid">
+        <div class="meta-item">
+          <span class="meta-label">Prep / Blend Time</span>
+          <span class="meta-value">3 Minutes</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">Cooking Time</span>
+          <span class="meta-value">0 Minutes (Raw Emulsion)</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">Total Yield</span>
+          <span class="meta-value">~1 &frac14; Cups (20 Tbsp)</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">Storage</span>
+          <span class="meta-value">Up to 7 Days (Fridge)</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="main-grid">
+      <!-- Left Column: Ingredients & Nutrition -->
+      <div>
+        <section class="card">
+          <h2>Ingredients</h2>
+          <p class="ingredient-group-title">Available Core Base</p>
+          <ul class="ingredient-list">
+            <li>
+              <input type="checkbox" id="ing1" />
+              <label for="ing1"><strong>1 cup (240 ml)</strong> C8/C10 MCT oil <span class="tag-core">Core</span></label>
+            </li>
+            <li>
+              <input type="checkbox" id="ing2" />
+              <label for="ing2"><strong>2 large</strong> egg yolks, at room temperature (or 1 whole large egg) <span class="tag-core">Core</span></label>
+            </li>
+          </ul>
+
+          <p class="ingredient-group-title">Recommended Pantry Boosters</p>
+          <ul class="ingredient-list">
+            <li>
+              <input type="checkbox" id="ing3" />
+              <label for="ing3"><strong>1 tbsp</strong> fresh lemon juice or apple cider vinegar <span class="tag-optional">Stabilizer</span></label>
+            </li>
+            <li>
+              <input type="checkbox" id="ing4" />
+              <label for="ing4"><strong>&frac12; tsp</strong> Dijon mustard <span class="tag-optional">Emulsifier</span></label>
+            </li>
+            <li>
+              <input type="checkbox" id="ing5" />
+              <label for="ing5"><strong>&frac14; tsp</strong> fine sea salt <span class="tag-optional">To Taste</span></label>
+            </li>
+          </ul>
+          <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 0.85rem;">
+            <em>Note:</em> You can make a strict 2-ingredient mayo with just MCT oil and eggs, though adding 1 tbsp acid (lemon juice/vinegar) brightens flavor and helps stabilize the emulsion.
+          </p>
+        </section>
+
+        <section class="card">
+          <h2>Nutrition Facts</h2>
+          <p style="font-size: 0.86rem; color: var(--text-muted); margin-bottom: 0.5rem;">
+            Estimated per <strong>1 tablespoon (14 g)</strong> serving (based on 20 servings per batch):
+          </p>
+          <table class="nutrition-table">
+            <thead>
+              <tr>
+                <th>Nutrient</th>
+                <th>Per 1 Tbsp</th>
+                <th>Full Batch</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Calories</td>
+                <td>~105 kcal</td>
+                <td>~2,110 kcal</td>
+              </tr>
+              <tr>
+                <td>Total Fat (MCT + Yolk)</td>
+                <td>11.7 g</td>
+                <td>233 g</td>
+              </tr>
+              <tr>
+                <td>Saturated Fat (C8/C10)</td>
+                <td>11.2 g</td>
+                <td>224 g</td>
+              </tr>
+              <tr>
+                <td>Protein</td>
+                <td>0.3 g</td>
+                <td>5.4 g</td>
+              </tr>
+              <tr>
+                <td>Total / Net Carbs</td>
+                <td>0.1 g</td>
+                <td>1.5 g</td>
+              </tr>
+              <tr>
+                <td>Sodium (with &frac14; tsp salt)</td>
+                <td>30 mg</td>
+                <td>590 mg</td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="callout">
+            <strong>MCT Tolerance Tip:</strong> Because C8/C10 MCT oil absorbs rapidly, start with <strong>1 tablespoon per meal</strong> if you are new to MCTs to avoid digestive discomfort.
+          </div>
+        </section>
+      </div>
+
+      <!-- Right Column: Blending Device & Instructions -->
+      <div>
+        <section class="card">
+          <h2>Recommended Blending Devices</h2>
+          <p style="font-size: 0.94rem; color: var(--text-muted);">
+            Because C8/C10 MCT oil has a much lower viscosity than olive or avocado oil, high-shear vertical blending is essential so the oil does not separate.
+          </p>
+          <div class="device-grid">
+            <div class="device-box">
+              <strong>1. Immersion Stick Blender (Top Pick)</strong>
+              <p>
+                A <strong>Cuisinart Smart Stick</strong> or <strong>Braun MultiQuick</strong> inside a tall, narrow mason jar creates an instant vortex and emulsifies the entire batch in 20–30 seconds with minimal cleanup.
+              </p>
+            </div>
+            <div class="device-box secondary">
+              <strong>2. High-Speed Countertop Blender</strong>
+              <p>
+                A <strong>Vitamix</strong> (ideally with a narrow container or personal cup adapter) works great when you drizzle the MCT oil slowly through the lid plug on low-medium speed.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2>Step-by-Step Instructions</h2>
+          <ol class="steps-list">
+            <li>
+              <span class="step-title">Bring Eggs to Room Temperature (10 mins resting, 0 mins active)</span>
+              Let your large eggs sit on the counter for 10–15 minutes before blending. Cold eggs resist emulsification and can cause MCT oil to split.
+            </li>
+            <li>
+              <span class="step-title">Layer Ingredients in a Narrow Jar</span>
+              Place the <strong>2 large egg yolks</strong> (plus lemon juice, Dijon mustard, and salt, if using) into the bottom of a wide-mouth pint mason jar or immersion blending beaker. Pour the <strong>1 cup C8/C10 MCT oil</strong> gently on top and let it settle for 15 seconds so the yolks sit cleanly at the bottom.
+            </li>
+            <li>
+              <span class="step-title">Emulsify with Your Immersion Blender (25–30 seconds)</span>
+              Lower the head of your <strong>Smart Stick immersion blender</strong> all the way to the bottom of the jar, covering the egg yolks completely. Turn it on high and <strong>hold it completely still at the bottom</strong> for 12–15 seconds until a thick, creamy white emulsion forms at the base.
+            </li>
+            <li>
+              <span class="step-title">Draw Upward to Incorporate Remaining Oil</span>
+              Once the base turns thick and opaque, slowly tilt and lift the immersion blender upward over 10–15 seconds until all remaining MCT oil at the top is pulled into the creamy mayonnaise. Stop immediately once uniform—over-blending can generate heat and break the emulsion.
+            </li>
+            <li>
+              <span class="step-title">Alternative Method: Using a Vitamix Blender</span>
+              If using a <strong>Vitamix</strong>, blend the egg yolks (and optional acid/mustard/salt) on Variable Speed 1–2. Remove the center lid plug and drizzle the C8/C10 MCT oil in a <strong>very thin, steady stream</strong> over 45–60 seconds until thick and glossy.
+            </li>
+            <li>
+              <span class="step-title">Chill and Store</span>
+              Transfer to an airtight glass jar and refrigerate. Note that pure C8/C10 MCT oil stays liquid in the refrigerator (unlike coconut oil, which solidifies), keeping this mayo smooth and spreadable straight from the fridge for up to 7 days.
+            </li>
+          </ol>
+        </section>
+      </div>
+    </div>
+
+    <footer>
+      This is for informational purposes only. For medical advice or diagnosis, consult a professional. AI responses may include mistakes.
+    </footer>
+  </div>
+</body>
+</html>

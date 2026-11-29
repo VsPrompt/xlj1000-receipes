@@ -1,1 +1,1 @@
-Create receipe based on available ingredients. output ingredient list, instructions, cooking time and nutrition information.
+Create receipe based on available ingredients. output ingredient list, instructions, cooking time and nutrition information.Also, create a hyperlink to the source that generated the recipe.

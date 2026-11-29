@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fudgy Purple Sweet Potato Brownies</title>
+  <style>
+    :root {
+      --bg: #faf8fb;
+      --surface: #ffffff;
+      --primary: #4c2a6a;
+      --primary-light: #f3ecf8;
+      --accent: #7a429e;
+      --cacao: #3b231d;
+      --text: #221d26;
+      --muted: #645b6b;
+      --border: #e6dfec;
+      --radius: 14px;
+      --shadow: 0 8px 24px rgba(48, 25, 68, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      padding: 24px 16px 48px;
+    }
+
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    header.hero {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--cacao) 100%);
+      color: #ffffff;
+      padding: 36px 32px;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.16);
+      color: #f7efff;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-size: clamp(1.75rem, 4vw, 2.4rem);
+      line-height: 1.2;
+      margin-bottom: 10px;
+      font-weight: 800;
+    }
+
+    .subtitle {
+      font-size: 1.02rem;
+      color: #e9dff2;
+      max-width: 640px;
+    }
+
+    .meta-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .meta-item {
+      display: flex;
+      flex-direction: column;
+      border-left: 3px solid var(--accent);
+      padding-left: 12px;
+    }
+
+    .meta-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .meta-value {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-top: 2px;
+    }
+
+    .grid-layout {
+      display: grid;
+      grid-template-columns: 1fr 1.55fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    @media (max-width: 740px) {
+      .grid-layout {
+        grid-template-columns: 1fr;
+      }
+      header.hero {
+        padding: 28px 22px;
+      }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+    }
+
+    h2 {
+      font-size: 1.25rem;
+      color: var(--primary);
+      margin-bottom: 16px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--primary-light);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .ingredient-list {
+      list-style: none;
+    }
+
+    .ingredient-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 0;
+      border-bottom: 1px dashed var(--border);
+      font-size: 0.96rem;
+    }
+
+    .ingredient-list li:last-child {
+      border-bottom: none;
+    }
+
+    .ingredient-list input[type="checkbox"] {
+      margin-top: 4px;
+      accent-color: var(--primary);
+      width: 16px;
+      height: 16px;
+      cursor: pointer;
+    }
+
+    .ingredient-list label {
+      cursor: pointer;
+    }
+
+    .ingredient-list input[type="checkbox"]:checked + label {
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+
+    .equipment-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .tag {
+      background: var(--primary-light);
+      color: var(--primary);
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 8px;
+    }
+
+    .steps {
+      list-style: none;
+      counter-reset: step-counter;
+    }
+
+    .steps li {
+      counter-increment: step-counter;
+      position: relative;
+      padding-left: 42px;
+      margin-bottom: 20px;
+    }
+
+    .steps li:last-child {
+      margin-bottom: 0;
+    }
+
+    .steps li::before {
+      content: counter(step-counter);
+      position: absolute;
+      left: 0;
+      top: 1px;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 0.85rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .step-title {
+      font-weight: 700;
+      color: var(--cacao);
+      display: block;
+      margin-bottom: 3px;
+    }
+
+    .tip-box {
+      background: var(--primary-light);
+      border-left: 4px solid var(--primary);
+      padding: 14px 16px;
+      border-radius: 0 10px 10px 0;
+      font-size: 0.92rem;
+      margin-top: 18px;
+    }
+
+    .nutrition-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .nutri-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 10px;
+      text-align: center;
+    }
+
+    .nutri-val {
+      display: block;
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .nutri-name {
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+
+    .nutri-note {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 12px;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-top: 12px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+    }
+
+    footer a {
+      color: var(--primary);
+      font-weight: 600;
+      text-decoration: none;
+      border-bottom: 1px solid var(--accent);
+    }
+
+    footer a:hover {
+      color: var(--accent);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <span class="badge">5-Ingredient &bull; Gluten-Free &bull; Low-Glycemic</span>
+      <h1>Fudgy Purple Sweet Potato Brownies</h1>
+      <p class="subtitle">
+        Velvety, antioxidant-rich brownies pressure-steamed in the Instant Pot, whipped smooth in a Vitamix, and baked in a convection oven with European butter and raw cacao.
+      </p>
+    </header>
+
+    <section class="meta-bar" aria-label="Cooking times and yield">
+      <div class="meta-item">
+        <span class="meta-label">Prep &amp; Steam</span>
+        <span class="meta-value">20 mins</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Convection Bake</span>
+        <span class="meta-value">22 mins</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Total Time</span>
+        <span class="meta-value">42 mins</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Yield</span>
+        <span class="meta-value">9 Squares (8&times;8&Prime;)</span>
+      </div>
+    </section>
+
+    <div class="grid-layout">
+      <div>
+        <section class="card" aria-labelledby="ingredients-heading">
+          <h2 id="ingredients-heading">Ingredients</h2>
+          <ul class="ingredient-list">
+            <li>
+              <input type="checkbox" id="ing-1" />
+              <label for="ing-1"><strong>300 g (approx. 1 &frac12; cups mashed)</strong> Purple Sweet Potato, peeled &amp; cubed into 1-inch chunks</label>
+            </li>
+            <li>
+              <input type="checkbox" id="ing-2" />
+              <label for="ing-2"><strong>85 g (6 tbsp)</strong> European Butter, melted and slightly cooled (plus extra for greasing)</label>
+            </li>
+            <li>
+              <input type="checkbox" id="ing-3" />
+              <label for="ing-3"><strong>96 g (&frac12; cup)</strong> Granulated Allulose</label>
+            </li>
+            <li>
+              <input type="checkbox" id="ing-4" />
+              <label for="ing-4"><strong>112 g (1 cup)</strong> Blanched Almond Flour</label>
+            </li>
+            <li>
+              <input type="checkbox" id="ing-5" />
+              <label for="ing-5"><strong>50 g (&frac12; cup)</strong> Unsweetened Cacao Powder, sifted</label>
+            </li>
+          </ul>
+
+          <h2 style="margin-top: 24px;">Appliances Used</h2>
+          <div class="equipment-tags">
+            <span class="tag">Instant Pot + Steamer Basket</span>
+            <span class="tag">Vitamix Blender</span>
+            <span class="tag">Convection Oven</span>
+            <span class="tag">8&times;8-inch Baking Pan</span>
+          </div>
+        </section>
+
+        <section class="card" aria-labelledby="nutrition-heading">
+          <h2 id="nutrition-heading">Nutrition Facts</h2>
+          <p style="font-size: 0.85rem; color: var(--muted);">Estimated per brownie square (1/9th of batch)</p>
+          <div class="nutrition-grid">
+            <div class="nutri-box">
+              <span class="nutri-val">192</span>
+              <span class="nutri-name">Calories</span>
+            </div>
+            <div class="nutri-box">
+              <span class="nutri-val">14.6g</span>
+              <span class="nutri-name">Total Fat</span>
+            </div>
+            <div class="nutri-box">
+              <span class="nutri-val">8.3g</span>
+              <span class="nutri-name">Net Carbs</span>
+            </div>
+            <div class="nutri-box">
+              <span class="nutri-val">4.4g</span>
+              <span class="nutri-name">Protein</span>
+            </div>
+            <div class="nutri-box">
+              <span class="nutri-val">4.1g</span>
+              <span class="nutri-name">Fiber</span>
+            </div>
+            <div class="nutri-box">
+              <span class="nutri-val">2.0g</span>
+              <span class="nutri-name">Natural Sugar</span>
+            </div>
+          </div>
+          <p class="nutri-note">
+            *Total carbohydrates are 23.1g per square; subtracting 4.1g dietary fiber and 10.7g non-glycemic allulose yields 8.3g net carbs.
+          </p>
+        </section>
+      </div>
+
+      <div>
+        <section class="card" aria-labelledby="instructions-heading">
+          <h2 id="instructions-heading">Step-by-Step Instructions</h2>
+          <ol class="steps">
+            <li>
+              <span class="step-title">Pressure-Steam the Purple Sweet Potato</span>
+              Pour 1 cup of water into the Instant Pot inner pot and insert the steamer basket. Add the peeled, cubed purple sweet potato. Lock the lid, set the valve to <strong>Sealing</strong>, and cook on <strong>High Pressure for 8 minutes</strong>. Perform a quick pressure release, then let the steamed cubes cool for 3&ndash;5 minutes so excess steam evaporates.
+            </li>
+            <li>
+              <span class="step-title">Preheat the Convection Oven</span>
+              Set your convection oven to <strong>325&deg;F (163&deg;C)</strong> (convection fans circulate heat faster than standard ovens, which prevents allulose from over-browning). Line an 8&times;8-inch square pan with parchment paper or lightly grease with European butter.
+            </li>
+            <li>
+              <span class="step-title">Emulsify the Base in the Vitamix</span>
+              Add the warm steamed purple sweet potato, melted European butter, and allulose to the Vitamix container. Secure the lid with the tamper inserted. Start on Variable Speed 1, quickly increase to <strong>Speed 6&ndash;7</strong>, and blend for 30&ndash;45 seconds—using the tamper to push ingredients toward the blades—until completely glossy and lump-free.
+            </li>
+            <li>
+              <span class="step-title">Incorporate Almond Flour &amp; Cacao</span>
+              Add the sifted cacao powder and almond flour into the Vitamix. Pulse on <strong>Speed 4&ndash;5</strong> for 15&ndash;20 seconds, scraping down the sides once with a spatula, until a thick, fudgy batter forms. Avoid over-blending so the European butter does not separate.
+            </li>
+            <li>
+              <span class="step-title">Bake &amp; Cool to Set</span>
+              Transfer the thick batter into the prepared 8&times;8-inch pan and smooth the top evenly with an offset spatula. Bake in the convection oven for <strong>20&ndash;24 minutes</strong> until the edges are set and the center feels firm yet tender to the touch. Cool completely in the pan for at least 30 minutes before slicing into 9 squares so the fudgy crumb sets cleanly.
+            </li>
+          </ol>
+
+          <div class="tip-box">
+            <strong>Chef&rsquo;s Appliance Note:</strong> Because allulose caramelizes at a lower temperature than cane sugar and European butter contains higher butterfat (82&ndash;86%), baking at <strong>325&deg;F Convection</strong> preserves the vibrant violet hue inside while creating a rich, truffle-like texture.
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <footer>
+      <p>
+        Recipe adapted for your ingredients and kitchen appliances, inspired by
+        <a href="https://marinmamacooks.com/purple-sweet-potato-brownies-gluten-free-dairy-free-blood-sugar-friendly/" target="_blank" rel="noopener noreferrer">Marin Mama Cooks &ndash; Purple Sweet Potato Brownies</a>
+        and
+        <a href="https://gabymora.com.au/recipe-purple-sweet-potato-brownies/" target="_blank" rel="noopener noreferrer">Gaby Mora &ndash; Purple Sweet Potato Brownies</a>.
+      </p>
+    </footer>
+  </div>
+</body>
+</html>

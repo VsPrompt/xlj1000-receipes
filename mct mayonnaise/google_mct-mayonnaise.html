@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MCT Oil Mayonnaise Recipe</title>
+<style>
+  :root {
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --accent: #059669;
+    --accent-light: #ecfdf5;
+    --border: #e2e8f0;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    padding: 2rem 1rem;
+  }
+  .container {
+    max-width: 760px;
+    margin: 0 auto;
+    background: var(--card);
+    border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+    border: 1px solid var(--border);
+    overflow: hidden;
+  }
+  header {
+    background: linear-gradient(135deg, #065f46, #059669);
+    color: white;
+    padding: 2.5rem 2rem;
+  }
+  header h1 {
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+  }
+  header p {
+    opacity: 0.9;
+    font-size: 1.05rem;
+  }
+  .meta-bar {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 1rem;
+    padding: 1.25rem 2rem;
+    background: var(--accent-light);
+    border-bottom: 1px solid var(--border);
+  }
+  .meta-item span {
+    display: block;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--muted);
+    font-weight: 600;
+  }
+  .meta-item strong {
+    font-size: 1.05rem;
+    color: #065f46;
+  }
+  .content {
+    padding: 2rem;
+  }
+  section {
+    margin-bottom: 2rem;
+  }
+  section:last-child {
+    margin-bottom: 0;
+  }
+  h2 {
+    font-size: 1.25rem;
+    color: #0f172a;
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid var(--border);
+  }
+  .device-box {
+    background: #f1f5f9;
+    border-left: 4px solid var(--accent);
+    padding: 1rem 1.25rem;
+    border-radius: 0 8px 8px 0;
+  }
+  .device-box strong {
+    color: #065f46;
+  }
+  ul.ingredients {
+    list-style: none;
+  }
+  ul.ingredients li {
+    padding: 0.6rem 0;
+    border-bottom: 1px dashed var(--border);
+    display: flex;
+    justify-content: space-between;
+  }
+  ul.ingredients li:last-child {
+    border-bottom: none;
+  }
+  .tag {
+    font-size: 0.75rem;
+    background: #e2e8f0;
+    color: #475569;
+    padding: 0.15rem 0.5rem;
+    border-radius: 999px;
+    margin-left: 0.5rem;
+  }
+  .tag.core {
+    background: #d1fae5;
+    color: #065f46;
+  }
+  ol.steps {
+    padding-left: 1.25rem;
+  }
+  ol.steps li {
+    margin-bottom: 1rem;
+    padding-left: 0.5rem;
+  }
+  ol.steps li strong {
+    color: #0f172a;
+  }
+  .nutrition-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+    gap: 0.75rem;
+  }
+  .nutri-card {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 0.85rem;
+    text-align: center;
+  }
+  .nutri-card .val {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--accent);
+  }
+  .nutri-card .lbl {
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+  .note {
+    font-size: 0.85rem;
+    color: var(--muted);
+    margin-top: 0.75rem;
+  }
+  @media (max-width: 600px) {
+    header, .content, .meta-bar { padding: 1.5rem 1.25rem; }
+    header h1 { font-size: 1.6rem; }
+  }
+</style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>2-Ingredient Base MCT Oil Mayonnaise</h1>
+      <p>Rich, creamy emulsion built around C8/C10 MCT oil and large eggs.</p>
+    </header>
+
+    <div class="meta-bar">
+      <div class="meta-item">
+        <span>Prep Time</span>
+        <strong>5 Minutes</strong>
+      </div>
+      <div class="meta-item">
+        <span>Cook Time</span>
+        <strong>0 Minutes (No-Cook)</strong>
+      </div>
+      <div class="meta-item">
+        <span>Total Time</span>
+        <strong>5 Minutes</strong>
+      </div>
+      <div class="meta-item">
+        <span>Yield</span>
+        <strong>~1 Cup (16 Tbsp)</strong>
+      </div>
+    </div>
+
+    <div class="content">
+      <section>
+        <h2>Recommended Blending Device</h2>
+        <div class="device-box">
+          <p><strong>Best Choice: Immersion (Stick) Blender</strong> (such as a Cuisinart Smart Stick) paired with a tall, narrow-mouth mason jar or blending beaker.</p>
+          <p style="margin-top: 0.5rem; font-size: 0.95rem;">Because C8/C10 MCT oil has a very low viscosity compared to olive or avocado oil, an immersion blender creates an instant vortex at the bottom of a narrow jar, locking the egg and oil together in under 30 seconds without overheating the mixture. <em>(Alternative: A Vitamix blender on low-to-medium speed works well if you stream the oil in very slowly through the lid plug.)</em></p>
+        </div>
+      </section>
+
+      <section>
+        <h2>Ingredients</h2>
+        <ul class="ingredients">
+          <li>
+            <span><strong>1 cup (240 ml)</strong> C8/C10 MCT Oil <span class="tag core">Available</span></span>
+            <span>Room temperature</span>
+          </li>
+          <li>
+            <span><strong>1 whole</strong> Large Egg (or 2 large egg yolks) <span class="tag core">Available</span></span>
+            <span>Room temperature</span>
+          </li>
+          <li>
+            <span><strong>1 tbsp</strong> Lemon juice or apple cider vinegar <span class="tag">Optional Pantry</span></span>
+            <span>Helps stabilize &amp; brighten</span>
+          </li>
+          <li>
+            <span><strong>1/4 tsp</strong> Fine sea salt <span class="tag">Optional Pantry</span></span>
+            <span>For flavor</span>
+          </li>
+          <li>
+            <span><strong>1/2 tsp</strong> Dijon mustard <span class="tag">Optional Pantry</span></span>
+            <span>Extra lecithin emulsifier</span>
+          </li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Instructions</h2>
+        <ol class="steps">
+          <li><strong>Bring Egg to Room Temperature:</strong> Place your large egg in a bowl of warm tap water for 3–5 minutes if it is cold from the fridge. Room-temperature ingredients emulsify far more reliably.</li>
+          <li><strong>Layer in the Jar:</strong> Crack the large egg into the bottom of a tall, narrow jar (just wide enough for your immersion blender head). Add optional acid, salt, or mustard if using, then pour the C8/C10 MCT oil slowly on top so it floats above the egg.</li>
+          <li><strong>Submerge and Pulse:</strong> Lower the immersion blender all the way to the bottom of the jar, covering the egg completely. Turn it on high and hold it steady at the bottom for 15–20 seconds until a thick white emulsion forms around the blade.</li>
+          <li><strong>Draw Upward:</strong> Slowly tilt and lift the running blender upward through the remaining MCT oil over 10–15 seconds until all oil is incorporated into a smooth, glossy mayonnaise.</li>
+          <li><strong>Chill and Store:</strong> Transfer to an airtight glass container and refrigerate for up to 1 week. Note that pure MCT mayo stays slightly softer in the fridge than traditional mayo because MCT oil does not solidify when chilled.</li>
+        </ol>
+      </section>
+
+      <section>
+        <h2>Nutrition Information (Per 1 Tbsp / 15g Serving)</h2>
+        <div class="nutrition-grid">
+          <div class="nutri-card">
+            <div class="val">125</div>
+            <div class="lbl">Calories</div>
+          </div>
+          <div class="nutri-card">
+            <div class="val">14g</div>
+            <div class="lbl">Total Fat</div>
+          </div>
+          <div class="nutri-card">
+            <div class="val">13g</div>
+            <div class="lbl">MCT / Sat Fat</div>
+          </div>
+          <div class="nutri-card">
+            <div class="val">0.4g</div>
+            <div class="lbl">Protein</div>
+          </div>
+          <div class="nutri-card">
+            <div class="val">0g</div>
+            <div class="lbl">Net Carbs</div>
+          </div>
+          <div class="nutri-card">
+            <div class="val">12mg</div>
+            <div class="lbl">Cholesterol</div>
+          </div>
+        </div>
+        <p class="note">*Estimated for 1/16th of the base recipe (1 cup C8/C10 MCT oil + 1 large whole egg). Because C8/C10 MCT oil is concentrated, start with 1 tablespoon per serving to assess digestive tolerance.</p>
+      </section>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,14 @@
+`Carrot Cake` receipe
+
+ Create receipe based on available ingredients. output ingredient list, instructions, cooking time and nutrition information.
+Blanched almond flour
+coconut flour
+shredded carrot
+butter (european)
+coconut sugar
+Casava Flour (optional)
+blue corn flour (masa harina) (optional)
+Baking soda with citric acid (as a Bake powder substitute)
+
+Baking
+ in the form of self-contained html, output a a clean, modern, responsive design with HTML5 and embedded CSS receipe/Carrot Cake.html file that is downloadable and viewable in a browser

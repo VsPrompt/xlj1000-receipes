@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Salty Turkey Chinese Style (Jiaoyan Dry-Brined Roast Turkey)</title>
+  <style>
+    :root {
+      --bg: #faf7f2;
+      --surface: #ffffff;
+      --surface-alt: #f3ece1;
+      --primary: #9e2a2b;
+      --primary-dark: #781c1d;
+      --accent: #d97706;
+      --text: #1f2421;
+      --muted: #5c635e;
+      --border: #e5dccf;
+      --shadow: 0 10px 28px rgba(31, 36, 33, 0.08);
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      padding: 2rem 1rem 4rem;
+    }
+
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+    }
+
+    header.hero {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      color: #ffffff;
+      padding: 2.75rem 2.25rem;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      margin-bottom: 1.75rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      padding: 0.3rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-bottom: 0.85rem;
+    }
+
+    header.hero h1 {
+      font-size: clamp(1.85rem, 4vw, 2.65rem);
+      line-height: 1.2;
+      font-weight: 800;
+      margin-bottom: 0.75rem;
+    }
+
+    header.hero p.subtitle {
+      font-size: 1.05rem;
+      opacity: 0.92;
+      max-width: 680px;
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .meta-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.15rem 1.25rem;
+      box-shadow: 0 4px 12px rgba(31, 36, 33, 0.04);
+    }
+
+    .meta-label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      font-weight: 700;
+      margin-bottom: 0.25rem;
+    }
+
+    .meta-value {
+      font-size: 1.18rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .meta-sub {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-top: 0.15rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2rem;
+      box-shadow: var(--shadow);
+      margin-bottom: 1.75rem;
+    }
+
+    h2 {
+      font-size: 1.4rem;
+      color: var(--primary-dark);
+      margin-bottom: 1rem;
+      padding-bottom: 0.55rem;
+      border-bottom: 2px solid var(--surface-alt);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .method-box {
+      background: var(--surface-alt);
+      border-left: 4px solid var(--accent);
+      padding: 1.25rem 1.5rem;
+      border-radius: 0 10px 10px 0;
+      margin-bottom: 1.75rem;
+    }
+
+    .method-box h3 {
+      font-size: 1.08rem;
+      color: var(--text);
+      margin-bottom: 0.45rem;
+    }
+
+    .method-box p {
+      font-size: 0.97rem;
+      color: #323834;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1.6fr;
+      gap: 1.75rem;
+      align-items: start;
+    }
+
+    @media (max-width: 760px) {
+      .two-col {
+        grid-template-columns: 1fr;
+      }
+      .card {
+        padding: 1.45rem;
+      }
+    }
+
+    ul.ingredient-list {
+      list-style: none;
+    }
+
+    ul.ingredient-list li {
+      padding: 0.75rem 0;
+      border-bottom: 1px dashed var(--border);
+      display: flex;
+      align-items: flex-start;
+      gap: 0.65rem;
+    }
+
+    ul.ingredient-list li:last-child {
+      border-bottom: none;
+    }
+
+    ul.ingredient-list input[type="checkbox"] {
+      margin-top: 0.32rem;
+      accent-color: var(--primary);
+      width: 1.05rem;
+      height: 1.05rem;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .ing-qty {
+      font-weight: 700;
+      color: var(--primary-dark);
+    }
+
+    .ing-note {
+      display: block;
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin-top: 0.15rem;
+    }
+
+    ol.steps {
+      list-style: none;
+      counter-reset: step-counter;
+    }
+
+    ol.steps li {
+      counter-increment: step-counter;
+      position: relative;
+      padding-left: 2.75rem;
+      margin-bottom: 1.4rem;
+    }
+
+    ol.steps li:last-child {
+      margin-bottom: 0;
+    }
+
+    ol.steps li::before {
+      content: counter(step-counter);
+      position: absolute;
+      left: 0;
+      top: 0.1rem;
+      width: 1.95rem;
+      height: 1.95rem;
+      background: var(--primary);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.92rem;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .step-title {
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--text);
+      margin-bottom: 0.25rem;
+    }
+
+    .nutrition-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+      gap: 0.9rem;
+      margin-top: 1rem;
+    }
+
+    .nutri-item {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.9rem;
+      text-align: center;
+    }
+
+    .nutri-num {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .nutri-label {
+      font-size: 0.82rem;
+      color: var(--muted);
+      font-weight: 600;
+      margin-top: 0.15rem;
+    }
+
+    .nutri-footnote {
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-top: 1rem;
+    }
+
+    footer.source-footer {
+      text-align: center;
+      font-size: 0.92rem;
+      color: var(--muted);
+      padding-top: 0.5rem;
+    }
+
+    footer.source-footer a {
+      color: var(--primary);
+      font-weight: 600;
+      text-decoration: none;
+      border-bottom: 1px solid var(--primary);
+      padding-bottom: 1px;
+    }
+
+    footer.source-footer a:hover {
+      color: var(--primary-dark);
+      border-bottom-width: 2px;
+    }
+
+    @media print {
+      body {
+        background: #fff;
+        padding: 0;
+      }
+      .card, header.hero {
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <div class="badge">Chinese Culinary Technique &bull; Jiaoyan Style</div>
+      <h1>Salty Turkey Chinese Style</h1>
+      <p class="subtitle">
+        A minimalist, deeply flavorful <strong>Jiaoyan (Sichuan Salt &amp; Pepper) Dry-Brined Roast Turkey</strong> crafted exclusively from your three core ingredients for ultra-tender, juicy meat and crisp, aromatic skin.
+      </p>
+    </header>
+
+    <section class="meta-grid" aria-label="Cooking Times and Servings">
+      <div class="meta-card">
+        <div class="meta-label">Active Prep</div>
+        <div class="meta-value">25 Mins</div>
+        <div class="meta-sub">Toasting, grinding &amp; rubbing</div>
+      </div>
+      <div class="meta-card">
+        <div class="meta-label">Dry Brine Cure</div>
+        <div class="meta-value">24 – 36 Hrs</div>
+        <div class="meta-sub">Uncovered in refrigerator</div>
+      </div>
+      <div class="meta-card">
+        <div class="meta-label">Roast &amp; Rest</div>
+        <div class="meta-value">3 Hrs 15 Mins</div>
+        <div class="meta-sub">~2h 45m oven + 30m rest</div>
+      </div>
+      <div class="meta-card">
+        <div class="meta-label">Yield</div>
+        <div class="meta-value">12 – 14 Servings</div>
+        <div class="meta-sub">14 lb whole turkey</div>
+      </div>
+    </section>
+
+    <div class="method-box">
+      <h3>Why This Method Guarantees Tender, Tasty Meat</h3>
+      <p>
+        Inspired by classic Sichuan <strong>Jiaoyan (toasted salt and Sichuan peppercorn)</strong> seasoning and Cantonese crisp-skin roasting, this recipe uses <strong>dry-brining</strong>. Toasting the Sichuan peppercorns unlocks their citrusy, floral, mildly numbing aroma. Grinding them with salt and rubbing the blend directly onto and under the turkey skin draws out surface moisture, dissolves the salt, and reabsorbs seasoned juices deep into the muscle fibers—breaking down tough proteins so a 14-pound bird stays succulent without needing extra marinades or fats.
+      </p>
+    </div>
+
+    <div class="two-col">
+      <section class="card" aria-labelledby="ingredients-heading">
+        <h2 id="ingredients-heading">Ingredients</h2>
+        <ul class="ingredient-list">
+          <li>
+            <input type="checkbox" id="ing-1" />
+            <label for="ing-1">
+              <span class="ing-qty">1 Whole Turkey (about 14 lbs / 6.35 kg)</span>
+              <span class="ing-note">Fully thawed, neck and giblets removed. Avoid pre-brined or self-basting turkeys so the meat does not become overly salty.</span>
+            </label>
+          </li>
+          <li>
+            <input type="checkbox" id="ing-2" />
+            <label for="ing-2">
+              <span class="ing-qty">3 ½ tablespoons Kosher Salt</span>
+              <span class="ing-note">Calculated at ~¼ tablespoon (¾ tsp) Diamond Crystal kosher salt per pound of turkey. Use 2 ½ tbsp if using denser Morton kosher salt, or 2 tbsp if using fine table salt.</span>
+            </label>
+          </li>
+          <li>
+            <input type="checkbox" id="ing-3" />
+            <label for="ing-3">
+              <span class="ing-qty">3 tablespoons Whole Sichuan Peppercorns</span>
+              <span class="ing-note">Red or green Sichuan peppercorns; pick out any stray twigs or black seeds before toasting.</span>
+            </label>
+          </li>
+        </ul>
+      </section>
+
+      <section class="card" aria-labelledby="instructions-heading">
+        <h2 id="instructions-heading">Step-by-Step Instructions</h2>
+        <ol class="steps">
+          <li>
+            <div class="step-title">Toast the Sichuan Peppercorns &amp; Salt</div>
+            Place a dry skillet over medium-low heat. Add the <strong>3 tablespoons Sichuan peppercorns</strong> and toast, shaking the pan frequently, for 3 to 4 minutes until fragrant and lightly darkened (do not burn). Add the <strong>3 ½ tablespoons salt</strong> during the final 30 seconds to warm through, then transfer to a bowl to cool completely.
+          </li>
+          <li>
+            <div class="step-title">Grind into Jiaoyan (Sichuan Pepper Salt)</div>
+            Pulse the cooled peppercorns and salt in a spice grinder or crush in a mortar and pestle into a coarse, aromatic powder. Reserve <strong>1 teaspoon</strong> of this spiced salt for finishing.
+          </li>
+          <li>
+            <div class="step-title">Prep &amp; Dry the Turkey</div>
+            Remove the neck and giblets from the 14-pound turkey. Pat the entire bird—inside the cavity and outside skin—completely dry with paper towels. Gently slide your fingers between the breast skin and meat to loosen the skin without tearing it.
+          </li>
+          <li>
+            <div class="step-title">Apply the Sichuan Salt Dry Brine</div>
+            Evenly rub the Jiaoyan mixture directly onto the breast flesh beneath the loosened skin, inside the main cavity, and all over the exterior skin, legs, and wings.
+          </li>
+          <li>
+            <div class="step-title">Air-Chill for 24 to 36 Hours</div>
+            Set the turkey breast-side up on a wire rack inside a rimmed baking sheet or roasting pan. Refrigerate <strong>uncovered</strong> for 24 to 36 hours. This cures the meat for deep tenderness while drying the skin for a crisp, golden-brown roast.
+          </li>
+          <li>
+            <div class="step-title">Temper &amp; High-Heat Sear</div>
+            Remove the turkey from the refrigerator 1 hour before roasting to take the chill off. Preheat your oven to <strong>425&deg;F (220&deg;C)</strong>. Tuck the wing tips under the back, place the turkey on the lower-middle rack, and roast for <strong>30 minutes</strong> to render surface fat and blister the skin.
+          </li>
+          <li>
+            <div class="step-title">Slow-Roast for Juicy Tenderness</div>
+            Lower the oven temperature to <strong>325&deg;F (165&deg;C)</strong>. Continue roasting for about <strong>2 hours to 2 hours 15 minutes</strong> (loosely tenting the breast with foil if it browns too quickly), until an instant-read thermometer inserted into the thickest part of the breast registers <strong>160&deg;F (71&deg;C)</strong> and the deepest part of the thigh registers <strong>170&deg;F–175&deg;F (77&deg;C–79&deg;C)</strong>.
+          </li>
+          <li>
+            <div class="step-title">Rest &amp; Serve</div>
+            Transfer the turkey to a carving board and let it rest uncovered for <strong>30 minutes</strong> so carryover heat finishes cooking the breast to 165&deg;F and juices redistribute throughout the meat. Carve and serve with the reserved <strong>1 teaspoon of toasted Sichuan pepper salt</strong> on the side for dipping.
+          </li>
+        </ol>
+      </section>
+    </div>
+
+    <section class="card" aria-labelledby="nutrition-heading">
+      <h2 id="nutrition-heading">Estimated Nutrition Information (Per Serving)</h2>
+      <div class="nutrition-grid">
+        <div class="nutri-item">
+          <div class="nutri-num">490</div>
+          <div class="nutri-label">Calories (kcal)</div>
+        </div>
+        <div class="nutri-item">
+          <div class="nutri-num">64 g</div>
+          <div class="nutri-label">Protein</div>
+        </div>
+        <div class="nutri-item">
+          <div class="nutri-num">24 g</div>
+          <div class="nutri-label">Total Fat</div>
+        </div>
+        <div class="nutri-item">
+          <div class="nutri-num">1 g</div>
+          <div class="nutri-label">Carbohydrates</div>
+        </div>
+        <div class="nutri-item">
+          <div class="nutri-num">0.5 g</div>
+          <div class="nutri-label">Dietary Fiber</div>
+        </div>
+        <div class="nutri-item">
+          <div class="nutri-num">1,180 mg</div>
+          <div class="nutri-label">Sodium</div>
+        </div>
+      </div>
+      <p class="nutri-footnote">
+        *Estimated per serving based on 12 servings of roasted white and dark turkey meat with skin from a 14 lb whole turkey dry-brined with kosher salt and Sichuan peppercorns.
+      </p>
+    </section>
+
+    <footer class="source-footer">
+      <p>
+        Recipe technique and flavor profile inspired by
+        <a href="https://www.latimes.com/recipe/salt-and-sichuan-pepper-turkey-dry-brined-recipe-jing-gao-fly-by-jing" target="_blank" rel="noopener noreferrer">
+          Los Angeles Times: Jing Gao's Salt and Sichuan Pepper Dry-Brined Turkey
+        </a>
+        &amp;
+        <a href="https://www.tastingtable.com/687225/how-to-make-spatchcocked-sichuan-spiced-dry-brined-turkey/" target="_blank" rel="noopener noreferrer">
+          Tasting Table: Sichuan-Spiced Dry-Brined Turkey
+        </a>.
+      </p>
+    </footer>
+  </div>
+</body>
+</html>
