@@ -22,7 +22,7 @@ jobs:
       - name: Copy all HTML files recursively
         run: |
           mkdir -p dist
-          rsync -avm --include='*.html' -f 'hide,! */' ./src/ ./dist/
+          rsync -avm --include='*.html' -f 'hide,! */' ./ ./dist/
       - name: Build And Deploy
         id: builddeploy
         uses: Azure/static-web-apps-deploy@v1
