@@ -22,7 +22,7 @@ jobs:
       - name: Copy all HTML files recursively
         run: |
           mkdir -p dist
-          find src -name "*.html" -exec cp --parents {} dist/ \;
+          find . -name "*.html" -exec cp --parents {} dist/ \;
       - name: Build And Deploy
         id: builddeploy
         uses: Azure/static-web-apps-deploy@v1
