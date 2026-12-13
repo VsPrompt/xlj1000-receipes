@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Creamy avocado deviled eggs made with boiled eggs, ripe avocado, salt, and pepper. A simple, mayonnaise-free appetizer prepared in a food processor.">
+  <meta name="keywords" content="avocado deviled eggs, avocado devil's egg, healthy appetizer, boiled eggs, mayonnaise-free, food processor recipe">
+  <meta name="author" content="OpenAI">
+  <title>Avocado Deviled Eggs | Simple, Creamy &amp; Mayo-Free</title>
+
+  <!-- Schema.org Recipe structured data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Recipe",
+    "name": "Avocado Deviled Eggs",
+    "alternateName": "Avocado Devil's Eggs",
+    "description": "A simple, creamy deviled egg filling made by processing cooked egg yolks with ripe avocado, salt, and black pepper. No mayonnaise required.",
+    "category": "Appetizer",
+    "recipeCuisine": "American",
+    "keywords": "avocado deviled eggs, avocado devil's egg, boiled eggs, mayonnaise-free, low-carb appetizer, food processor",
+    "recipeYield": "12 deviled egg halves (6 servings)",
+    "prepTime": "PT10M",
+    "cookTime": "PT0M",
+    "totalTime": "PT10M",
+    "recipeIngredient": [
+      "6 large hard-boiled eggs, peeled and chilled",
+      "1 medium ripe avocado, peeled and pitted",
+      "1/4 teaspoon fine salt, or to taste",
+      "1/8 teaspoon ground black pepper, or to taste"
+    ],
+    "recipeInstructions": [
+      {"@type":"HowToStep","name":"Prepare the eggs","text":"Peel the chilled hard-boiled eggs. Slice each egg in half lengthwise and carefully remove the yolks. Arrange the whites on a serving plate."},
+      {"@type":"HowToStep","name":"Make the filling","text":"Fit the food processor with its S-shaped blade. Add the egg yolks, avocado, salt, and pepper. Pulse in short bursts, scraping down the bowl as needed, until creamy. Avoid prolonged processing."},
+      {"@type":"HowToStep","name":"Fill and serve","text":"Spoon or pipe the avocado-yolk mixture into the egg-white halves. Taste and adjust salt and pepper. Serve promptly."}
+    ],
+    "tool": ["Food processor with detachable S-shaped blade"],
+    "nutrition": {
+      "@type": "NutritionInformation",
+      "servingSize": "2 deviled egg halves",
+      "calories": "112 kcal",
+      "proteinContent": "6 g",
+      "fatContent": "8 g",
+      "carbohydrateContent": "3 g",
+      "fiberContent": "2 g",
+      "sugarContent": "0.5 g",
+      "sodiumContent": "approximately 150 mg; varies with added salt"
+    }
+  }
+  </script>
+
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #24332b;
+      --muted: #65736b;
+      --green: #426b4d;
+      --green-dark: #2e5038;
+      --lime: #eaf1e5;
+      --cream: #fbfaf6;
+      --line: #e4e8df;
+      --white: #ffffff;
+      --shadow: 0 14px 36px rgba(36, 51, 43, .08);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--cream);
+      color: var(--ink);
+      font: 16px/1.65 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    .page { width: min(100% - 32px, 980px); margin: 0 auto; padding: 34px 0 56px; }
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: clamp(28px, 6vw, 58px);
+      border-radius: 26px;
+      color: white;
+      background: linear-gradient(120deg, #294b35, #63865b);
+      box-shadow: var(--shadow);
+    }
+    .eyebrow { margin: 0 0 10px; color: #dcebd8; font-size: .78rem; font-weight: 750; letter-spacing: .14em; text-transform: uppercase; }
+    h1 { max-width: 680px; margin: 0; font-size: clamp(2.15rem, 6vw, 3.7rem); line-height: 1.08; letter-spacing: -.045em; }
+    .intro { max-width: 650px; margin: 18px 0 0; color: #eef5eb; font-size: 1.08rem; }
+    .hero-mark {
+      position: absolute; right: 5%; bottom: -42px; width: 190px; height: 190px;
+      border: 1px solid rgba(255,255,255,.2); border-radius: 50%;
+      background: rgba(255,255,255,.08);
+    }
+    .hero-mark::before, .hero-mark::after { content: ""; position: absolute; border: 1px solid rgba(255,255,255,.22); border-radius: 50%; }
+    .hero-mark::before { inset: 22px; }
+    .hero-mark::after { inset: 48px; }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 18px 0 26px; }
+    .stat { padding: 15px 18px; border: 1px solid var(--line); border-radius: 15px; background: var(--white); }
+    .stat strong { display: block; color: var(--green-dark); font-size: 1.12rem; }
+    .stat span { color: var(--muted); font-size: .84rem; }
+    .layout { display: grid; grid-template-columns: .88fr 1.35fr; gap: 20px; align-items: start; }
+    .panel { padding: 25px; border: 1px solid var(--line); border-radius: 20px; background: var(--white); box-shadow: var(--shadow); }
+    h2 { margin: 0 0 16px; color: var(--green-dark); font-size: 1.35rem; letter-spacing: -.02em; }
+    h3 { margin: 20px 0 8px; font-size: 1rem; }
+    ul, ol { margin: 0; padding-left: 1.25rem; }
+    li { padding: 0 0 10px 4px; }
+    li::marker { color: var(--green); font-weight: 700; }
+    .ingredient-note, .tip { margin-top: 16px; padding: 14px 16px; border-radius: 13px; background: var(--lime); color: #38523e; font-size: .92rem; }
+    .nutrition { margin-top: 20px; }
+    .nutrition-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; }
+    .nutrient { padding: 12px; border: 1px solid var(--line); border-radius: 12px; }
+    .nutrient strong { display: block; font-size: 1.1rem; color: var(--green-dark); }
+    .nutrient span { color: var(--muted); font-size: .8rem; }
+    .source { margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--line); color: var(--muted); font-size: .88rem; }
+    a { color: var(--green-dark); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+    footer { padding: 24px 4px 0; color: var(--muted); text-align: center; font-size: .82rem; }
+    @media (max-width: 700px) {
+      .layout { grid-template-columns: 1fr; }
+      .stats { grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+      .stat { padding: 12px; }
+      .hero-mark { right: -75px; opacity: .55; }
+      .panel { padding: 21px; }
+    }
+    @media (max-width: 420px) {
+      .page { width: min(100% - 22px, 980px); padding-top: 12px; }
+      .stats { grid-template-columns: 1fr; }
+      .nutrition-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media print {
+      body { background: white; }
+      .page { width: 100%; padding: 0; }
+      .hero, .panel { box-shadow: none; }
+      .hero { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="hero">
+      <p class="eyebrow">Fresh • Simple • Naturally creamy</p>
+      <h1>Avocado Deviled Eggs</h1>
+      <p class="intro">A rich, smooth deviled egg with a fresh avocado twist. Egg yolks and ripe avocado make a creamy filling—no mayonnaise needed.</p>
+      <div class="hero-mark" aria-hidden="true"></div>
+    </header>
+
+    <section class="stats" aria-label="Recipe overview">
+      <div class="stat"><strong>10 min</strong><span>Total time</span></div>
+      <div class="stat"><strong>12 halves</strong><span>Yield · 6 servings</span></div>
+      <div class="stat"><strong>Easy</strong><span>Difficulty</span></div>
+    </section>
+
+    <div class="layout">
+      <aside class="panel">
+        <h2>Ingredients</h2>
+        <ul>
+          <li>6 large hard-boiled eggs, peeled and chilled</li>
+          <li>1 medium ripe avocado, peeled and pitted</li>
+          <li>¼ teaspoon fine salt, or to taste</li>
+          <li>⅛ teaspoon ground black pepper, or to taste</li>
+        </ul>
+        <div class="ingredient-note">
+          <strong>Equipment</strong><br>
+          Food processor with detachable S-shaped blade.
+        </div>
+        <div class="nutrition">
+          <h2>Nutrition estimate</h2>
+          <p style="margin: -8px 0 13px; color: var(--muted); font-size: .85rem;">Per serving (2 filled halves)</p>
+          <div class="nutrition-grid">
+            <div class="nutrient"><strong>112</strong><span>Calories</span></div>
+            <div class="nutrient"><strong>6 g</strong><span>Protein</span></div>
+            <div class="nutrient"><strong>8 g</strong><span>Total fat</span></div>
+            <div class="nutrient"><strong>3 g</strong><span>Carbs</span></div>
+            <div class="nutrient"><strong>2 g</strong><span>Fiber</span></div>
+            <div class="nutrient"><strong>0.5 g</strong><span>Sugars</span></div>
+          </div>
+          <p style="margin: 12px 0 0; color: var(--muted); font-size: .78rem;">Approximate values; actual nutrition varies with egg size, avocado size, and the amount of salt used. Sodium is approximately 150 mg per serving.</p>
+        </div>
+      </aside>
+
+      <section class="panel">
+        <h2>Instructions</h2>
+        <ol>
+          <li><strong>Prepare the eggs.</strong> Peel the chilled hard-boiled eggs. Slice each egg in half lengthwise and gently remove the yolks. Arrange the whites on a serving plate.</li>
+          <li><strong>Make the avocado filling.</strong> Fit the food processor with its S-shaped blade. Add the yolks, avocado, salt, and pepper. Pulse in short bursts, scraping down the bowl as needed, until smooth and creamy. Avoid prolonged processing.</li>
+          <li><strong>Fill the egg whites.</strong> Spoon the mixture into the egg-white halves. For a neater presentation, transfer the filling to a small zip-top bag, snip one corner, and pipe it into the whites.</li>
+          <li><strong>Season and serve.</strong> Taste and adjust salt and pepper. Serve promptly for the freshest color and flavor.</li>
+        </ol>
+
+        <div class="tip">
+          <strong>Texture tip</strong><br>
+          Use a ripe avocado that yields gently when pressed. Pulse just until creamy; over-processing can make the filling loose or pasty.
+        </div>
+        <h3>Make-ahead and storage</h3>
+        <p style="margin: 0;">For the brightest green color, assemble shortly before serving. If necessary, cover tightly with plastic wrap pressed against the filling and refrigerate. Keep at 40°F (4°C) or below and use within 1 day for best quality.</p>
+
+        <div class="source">
+          <strong>Recipe source:</strong> Original recipe generated for the ingredients and equipment specified in this page; no external recipe was copied. For safe handling and refrigeration guidance, see the
+          <a href="https://www.foodsafety.gov/food-safety-charts/cold-food-storage-charts" target="_blank" rel="noopener noreferrer">FoodSafety.gov cold storage chart</a>.
+        </div>
+      </section>
+    </div>
+    <footer>Avocado Deviled Eggs · Self-contained HTML5 recipe · Save or print this page from your browser</footer>
+  </main>
+</body>
+</html>

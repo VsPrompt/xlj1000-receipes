@@ -1,36 +1,435 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Searchable recipe library with ingredients and cooking ideas.">
-<title>Recipe Library</title>
-<style>
-:root{--ink:#1c2938;--muted:#64748b;--line:#e2e8f0;--bg:#f5f7fa;--green:#26734d;--soft:#eaf5ee}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
-main{max-width:1100px;margin:auto;padding:24px 18px 55px}.hero{padding:34px;border-radius:20px;color:white;background:linear-gradient(125deg,#183d32,#26734d 70%,#5d9a6d)}
-.kicker{text-transform:uppercase;letter-spacing:.14em;font-size:.75rem;font-weight:750;opacity:.8}h1{font-size:clamp(2.2rem,5vw,3.2rem);line-height:1.1;margin:10px 0}.hero p{max-width:680px;color:#e4f1e8;margin:0}
-.crumb{margin:18px 0;color:var(--muted);font-size:.9rem}.crumb a{color:var(--green);font-weight:700}.tools{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:16px 0}
-input{width:min(440px,100%);padding:12px 14px;border:1px solid #cbd5e1;border-radius:10px;background:white;font:inherit}input:focus{outline:3px solid #26734d22;border-color:var(--green)}.count{font-size:.88rem;color:var(--muted)}
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.card{background:white;border:1px solid var(--line);border-radius:15px;padding:19px;min-height:205px;display:flex;flex-direction:column;box-shadow:0 3px 12px #18273a08}
-.top{display:flex;justify-content:space-between;align-items:center}.emoji{width:42px;height:42px;border-radius:12px;background:var(--soft);display:grid;place-items:center;font-size:1.3rem}.tag{font-size:.7rem;font-weight:750;text-transform:uppercase;letter-spacing:.05em;color:#276547;background:var(--soft);border-radius:20px;padding:4px 9px}
-h2{font-size:1.12rem;line-height:1.3;margin:14px 0 6px}.card p{font-size:.9rem;color:var(--muted);margin:0 0 14px}.card a{margin-top:auto;color:var(--green);font-weight:750;text-decoration:none}.card a:hover{text-decoration:underline}
-#empty{display:none;grid-column:1/-1;padding:22px;text-align:center;background:white;border:1px dashed #cbd5e1;border-radius:12px;color:var(--muted)}.note{margin-top:22px;padding:14px 16px;background:white;border:1px solid var(--line);border-radius:12px;color:var(--muted);font-size:.88rem}footer{text-align:center;color:var(--muted);font-size:.82rem;padding-top:25px}
-@media(max-width:800px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){main{padding:14px 12px 40px}.hero{padding:26px 22px}.grid{grid-template-columns:1fr}.card{min-height:0}}
-</style></head>
-<body><main>
-<header class="hero"><div class="kicker">Home kitchen · Recipe collection</div><h1>Recipe Library</h1><p>Browse recipes, ingredients, cooking methods, preparation times, and nutrition notes. Search by recipe name or any ingredient.</p></header>
-<div class="crumb"><a href="../index.html">Home</a> / Recipes</div>
-<div class="tools"><input id="search" type="search" placeholder="Search recipes or ingredients…" aria-label="Search recipes" autocomplete="off"><span class="count" id="count" aria-live="polite">6 recipes</span></div>
-<section class="grid" id="grid" aria-label="Recipe list">
-<article class="card" data-keywords="healthy brownie almond flour roasted beet cacao cocoa butter allulose dessert"><div class="top"><span class="emoji">🍫</span><span class="tag">Dessert</span></div><h2>Healthy Brownie</h2><p>Almond flour, roasted beet, cacao, European butter, and allulose.</p><a href="Healthy%20Brownie.html">View recipe →</a></article>
-<article class="card" data-keywords="purple sweet potato brownie almond flour cacao allulose instant pot convection oven"><div class="top"><span class="emoji">🍠</span><span class="tag">Dessert</span></div><h2>Purple Sweet Potato Brownie</h2><p>Purple sweet potato, almond flour, cacao, butter, and allulose.</p><a href="Purple%20Sweet%20Potato%20Brownie.html">View recipe →</a></article>
-<article class="card" data-keywords="carrot cake almond flour coconut flour shredded carrot european butter coconut sugar cassava"><div class="top"><span class="emoji">🥕</span><span class="tag">Baking</span></div><h2>Carrot Cake</h2><p>Almond and coconut flour with shredded carrot, butter, and coconut sugar.</p><a href="Carrot%20Cake.html">View recipe →</a></article>
-<article class="card" data-keywords="mct mayonnaise c8 c10 oil eggs immersion stick blender condiment"><div class="top"><span class="emoji">🥚</span><span class="tag">Condiment</span></div><h2>MCT Mayonnaise</h2><p>A simple egg-and-C8/C10 MCT oil mayonnaise with blending guidance.</p><a href="mct%20mayonnaise.html">View recipe →</a></article>
-<article class="card" data-keywords="salmon burger patty canned pink salmon eggs mayonnaise cassava flour paprika garlic onion"><div class="top"><span class="emoji">🐟</span><span class="tag">Main course</span></div><h2>Baked Salmon Burger Patties</h2><p>Canned pink salmon, eggs, mayonnaise, optional cassava flour, and seasonings.</p><a href="salmon%20burger%20patty.html">View recipe →</a></article>
-<article class="card" data-keywords="salty turkey chinese style sichuan peppercorn salt roast poultry"><div class="top"><span class="emoji">🍗</span><span class="tag">Main course</span></div><h2>Salty Turkey — Chinese Style</h2><p>Sichuan peppercorn and salt preparation for tender, flavorful roast turkey.</p><a href="Salty%20turkey%20Chinese%20Style.html">View recipe →</a></article>
-<div id="empty">No matching recipes. Try another recipe name or ingredient.</div></section>
-<div class="note"><b>Adding recipes:</b> Save each recipe HTML file in this <code>recipes</code> folder, then add a card above. Make sure each link filename exactly matches the actual file name. Add useful ingredient keywords to the card's <code>data-keywords</code> attribute so partial search can find it.</div>
-<footer>Recipe Library · Static HTML · No database or external JavaScript dependencies</footer>
-</main>
-<script>(()=>{const input=document.getElementById('search'),cards=[...document.querySelectorAll('.card')],empty=document.getElementById('empty'),count=document.getElementById('count');function filter(){const q=input.value.trim().toLocaleLowerCase();let shown=0;cards.forEach(card=>{const text=(card.innerText+' '+card.dataset.keywords).toLocaleLowerCase();const match=!q||text.includes(q);card.hidden=!match;if(match)shown++;});empty.style.display=shown?'none':'block';count.textContent=shown+' '+(shown===1?'recipe':'recipes');}input.addEventListener('input',filter);})();</script>
-</body></html>
+  <head>
+    <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <title>Recipe Library</title>
+
+        <meta name="description"
+              content="Browse and search recipes by ingredient, category, cuisine, and cooking method.">
+
+          <style>
+            :root{
+            --bg:#f6f8fb;
+            --card:#ffffff;
+            --text:#1c2938;
+            --muted:#64748b;
+            --line:#e2e8f0;
+            --green:#26734d;
+            --green-dark:#1f5c3d;
+            --tag:#eef7f1;
+            --shadow:0 8px 24px rgba(0,0,0,.06);
+            }
+
+            *{
+            box-sizing:border-box;
+            }
+
+            body{
+            margin:0;
+            background:var(--bg);
+            color:var(--text);
+            font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;
+            }
+
+            main{
+            max-width:1280px;
+            margin:auto;
+            padding:24px;
+            }
+
+            .hero{
+            padding:36px;
+            border-radius:24px;
+            color:white;
+            background:linear-gradient(
+            135deg,
+            #183d32,
+            #26734d 60%,
+            #5d9a6d
+            );
+            }
+
+            .hero h1{
+            margin:.5rem 0;
+            font-size:clamp(2rem,5vw,3.5rem);
+            }
+
+            .hero p{
+            max-width:700px;
+            margin:0;
+            opacity:.95;
+            }
+
+            .toolbar{
+            display:flex;
+            gap:12px;
+            flex-wrap:wrap;
+            justify-content:space-between;
+            align-items:center;
+            margin:24px 0;
+            }
+
+            .search{
+            flex:1;
+            min-width:260px;
+            }
+
+            .search input{
+            width:100%;
+            padding:14px 18px;
+            border-radius:12px;
+            border:1px solid #cbd5e1;
+            font:inherit;
+            background:white;
+            }
+
+            .search input:focus{
+            outline:none;
+            border-color:var(--green);
+            box-shadow:0 0 0 4px rgba(38,115,77,.12);
+            }
+
+            .count{
+            color:var(--muted);
+            }
+
+            .filters{
+            display:flex;
+            flex-wrap:wrap;
+            gap:10px;
+            margin-bottom:28px;
+            }
+
+            .filters button{
+            border:none;
+            background:white;
+            border:1px solid var(--line);
+            border-radius:999px;
+            padding:8px 14px;
+            cursor:pointer;
+            font:inherit;
+            }
+
+            .filters button.active{
+            background:var(--green);
+            color:white;
+            }
+
+            .section-title{
+            margin:32px 0 16px;
+            }
+
+            .grid{
+            display:grid;
+            grid-template-columns:
+            repeat(auto-fill,minmax(280px,1fr));
+            gap:18px;
+            }
+
+            .card{
+            background:var(--card);
+            border:1px solid var(--line);
+            border-radius:18px;
+            overflow:hidden;
+            box-shadow:var(--shadow);
+            display:flex;
+            flex-direction:column;
+            }
+
+            .card-body{
+            padding:18px;
+            display:flex;
+            flex-direction:column;
+            flex:1;
+            }
+
+            .card-top{
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            }
+
+            .emoji{
+            font-size:1.6rem;
+            }
+
+            .badge{
+            font-size:.75rem;
+            font-weight:700;
+            color:var(--green);
+            background:var(--tag);
+            padding:5px 10px;
+            border-radius:999px;
+            }
+
+            .card h3{
+            margin:12px 0 6px;
+            }
+
+            .card p{
+            margin:0 0 12px;
+            color:var(--muted);
+            }
+
+            .tags{
+            display:flex;
+            flex-wrap:wrap;
+            gap:6px;
+            margin-bottom:12px;
+            }
+
+            .tag{
+            font-size:.78rem;
+            background:#f1f5f9;
+            border-radius:999px;
+            padding:3px 8px;
+            }
+
+            .card a{
+            margin-top:auto;
+            color:var(--green);
+            font-weight:700;
+            text-decoration:none;
+            }
+
+            .card a:hover{
+            text-decoration:underline;
+            }
+
+            .empty{
+            display:none;
+            text-align:center;
+            padding:30px;
+            background:white;
+            border:1px dashed #cbd5e1;
+            border-radius:16px;
+            color:var(--muted);
+            }
+
+            footer{
+            text-align:center;
+            color:var(--muted);
+            padding:32px 0 10px;
+            }
+
+            @media (max-width:640px){
+
+            main{
+            padding:14px;
+            }
+
+            .hero{
+            padding:26px;
+            }
+            }
+          </style>
+        </head>
+
+  <body>
+
+    <main>
+
+      <section class="hero">
+        <div>HOME KITCHEN · RECIPE COLLECTION</div>
+
+        <h1>Recipe Library</h1>
+
+        <p>
+          Browse recipes by ingredient,
+          category,
+          cuisine,
+          preparation style,
+          or cooking method.
+        </p>
+      </section>
+
+      <div class="toolbar">
+
+        <div class="search">
+          <input
+              id="search"
+              type="search"
+              placeholder="Search recipes, ingredients, categories..."
+              autocomplete="off">
+          </div>
+
+        <div class="count" id="count">
+          Loading...
+        </div>
+
+      </div>
+
+      <div class="filters" id="filters"></div>
+
+      <h2 class="section-title">⭐ Featured Recipes</h2>
+      <div id="featuredGrid" class="grid"></div>
+
+      <h2 class="section-title">📚 All Recipes</h2>
+      <div id="recipeGrid" class="grid"></div>
+
+      <div id="empty" class="empty">
+        No recipes match your search.
+      </div>
+
+      <footer>
+        Recipe Library · Static HTML5
+      </footer>
+
+    </main>
+
+    <script>
+      let recipes = [];
+      let selectedCategory = "All";
+
+      const searchInput = document.getElementById("search");
+      const countElement = document.getElementById("count");
+      const recipeGrid = document.getElementById("recipeGrid");
+      const featuredGrid = document.getElementById("featuredGrid");
+      const filters = document.getElementById("filters");
+      const empty = document.getElementById("empty");
+
+      function createCard(recipe){
+
+      const tags = String(recipe.keywords || "")
+      .split(",")
+      .slice(0,5)
+      .map(tag => `
+      <span class="tag">#${tag.trim()}</span>
+      `)
+      .join("");
+
+      return `
+      <article class="card">
+
+        <div class="card-body">
+
+          <div class="card-top">
+            <div class="emoji">
+              ${recipe.emoji || "🍽️"}
+            </div>
+
+            <div class="badge">
+              ${recipe.category || "Recipe"}
+            </div>
+          </div>
+
+          <h3>${recipe.title}</h3>
+
+          <p>${recipe.description || ""}</p>
+
+          <div class="tags">
+            ${tags}
+          </div>
+
+          <a href="${recipe.path}">
+            View Recipe →
+          </a>
+
+        </div>
+
+      </article>`;
+      }
+
+      function renderFilters(){
+
+      const categories = [
+      "All",
+      ...new Set(
+      recipes
+      .map(r => r.category)
+      .filter(Boolean)
+      )
+      ];
+
+      filters.innerHTML = categories.map(category => `
+      <button
+          class="${selectedCategory === category ? 'active' : ''}"
+          onclick="selectCategory('${category}')">
+        ${category}
+      </button>
+      `).join("");
+      }
+
+      function selectCategory(category){
+
+      selectedCategory = category;
+
+      renderFilters();
+
+      renderRecipes();
+      }
+
+      window.selectCategory = selectCategory;
+
+      function renderRecipes(){
+
+      const query =
+      searchInput.value.trim().toLowerCase();
+
+      const filtered = recipes.filter(recipe => {
+
+      const text =
+      JSON.stringify(recipe)
+      .toLowerCase();
+
+      const matchesSearch =
+      !query || text.includes(query);
+
+      const matchesCategory =
+      selectedCategory === "All" ||
+      recipe.category === selectedCategory;
+
+      return matchesSearch && matchesCategory;
+      });
+
+      recipeGrid.innerHTML =
+      filtered.map(createCard).join("");
+
+      countElement.textContent =
+      `Showing ${filtered.length} of ${recipes.length} recipes`;
+
+      empty.style.display =
+      filtered.length ? "none" : "block";
+      }
+
+      searchInput.addEventListener(
+      "input",
+      renderRecipes
+      );
+
+      async function loadRecipes(){
+
+      try{
+
+      const response =
+      await fetch("recipes.json");
+
+      recipes =
+      await response.json();
+
+      const featured =
+      recipes.filter(r => r.featured);
+
+      featuredGrid.innerHTML =
+      featured.map(createCard).join("");
+
+      renderFilters();
+
+      renderRecipes();
+      }
+      catch(error){
+
+      console.error(error);
+
+      countElement.textContent =
+      "Unable to load recipes.json";
+      }
+      }
+
+      loadRecipes();
+    </script>
+
+  </body>
+</html>
