@@ -21,7 +21,7 @@ jobs:
           lfs: false
       - name:Generate Recipes.json
         run: |
-          python3 tools/generate-recipe-json.py
+          python3 tools/generate_recipes_json.py
       - name: Copy all HTML files recursively
         run: |
           mkdir -p dist
