@@ -3,7 +3,14 @@
 import json
 import re
 from pathlib import Path
+from pathlib import Path
 
+TOOLS_DIR = Path(__file__).resolve().parent
+ROOT = TOOLS_DIR.parent
+
+print("TOOLS_DIR =", TOOLS_DIR)
+print("ROOT      =", ROOT)
+print("EXISTS    =", ROOT.exists())
 ROOT = Path(__file__).resolve().parent.parent
 OUTPUT_FILE = ROOT / "recipes.json"
 
