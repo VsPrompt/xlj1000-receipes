@@ -19,7 +19,11 @@ jobs:
         with:
           submodules: true
           lfs: false
-      - name:Generate Recipes.json
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+           python-version: '3.14'
+      - name: Generate Recipes.json
         run: |
           python3 tools/generate_recipes_json.py
       - name: Copy all HTML files recursively
