@@ -1,74 +1,125 @@
-﻿[
-    {
-        "title":  "Almond Flour Carrot Cake",
-        "category":  "Dessert",
-        "description":  "Moist carrot cake made using blanched almond flour, coconut flour, shredded carrots, European butter, and coconut sugar.",
-        "keywords":  "carrot cake, almond flour, coconut flour, gluten friendly, healthy dessert, home baking, grain free",
-        "image":  "",
-        "path":  "Carrot Cake/copilot_Download Carrot Cake.html"
-    },
-    {
-        "title":  "Avocado Deviled Eggs",
-        "category":  "avocado devil\u0027s egg",
-        "description":  "A simple, creamy deviled egg filling made by processing cooked egg yolks with ripe avocado, salt, and black pepper. No mayonnaise required.",
-        "keywords":  "avocado deviled eggs, avocado devil\u0027s egg, boiled eggs, mayonnaise-free, low-carb appetizer, food processor",
-        "image":  "",
-        "path":  "avocado devil\u0027s egg/chatgpt_avocado devil\u0027s egg.html"
-    },
-    {
-        "title":  "Easy Baked Salmon Burger Patties",
-        "category":  "Dinner",
-        "description":  "Moist and flavorful baked salmon burger patties made from canned pink salmon, eggs, mayonnaise, cassava flour, and seasonings.",
-        "keywords":  "salmon burger patties, canned salmon burgers, baked salmon cakes, pink salmon recipe",
-        "image":  "",
-        "path":  "salmon burger patty/salmon burger patty.html"
-    },
-    {
-        "title":  "Fudgy Roasted Beet \u0026 Cacao Almond Flour Brownies",
-        "category":  "Dessert",
-        "description":  "Decadent, deeply chocolatey brownies made with roasted red beets, super-fine almond flour, raw cacao powder, European cultured butter, and allulose. Blended smooth in a Vitamix for a velvety, low-carb, gluten-free treat.",
-        "keywords":  "beet brownies, almond flour brownies, keto brownies, allulose dessert, cacao brownies, vitamix recipe, gluten-free brownies",
-        "image":  "",
-        "path":  "Beet Brownie/google_Healthy Brownie.html"
-    },
-    {
-        "title":  "Healthy Beet \u0026 Cacao Brownies",
-        "category":  "Dessert",
-        "description":  "Fudgy healthy brownies made with almond flour, roasted beet, cacao powder, European butter and allulose.",
-        "keywords":  "healthy brownie, beet brownie, almond flour brownie, gluten-free dessert, low sugar brownie",
-        "image":  "",
-        "path":  "Beet Brownie/copilot_Download Healthy Brownie.html"
-    },
-    {
-        "title":  "MCT Oil Mayonnaise",
-        "category":  "Condiment",
-        "description":  "A simple, mild, two-ingredient mayonnaise made with C8/C10 medium-chain triglyceride oil and a pasteurized egg, emulsified with an immersion blender.",
-        "keywords":  "MCT mayonnaise, MCT oil mayonnaise, C8 C10 MCT oil, homemade mayonnaise, two-ingredient mayonnaise, egg mayonnaise, immersion blender recipe, keto condiment, low-carbohydrate condiment, sugar-free mayonnaise",
-        "image":  "",
-        "path":  "mct mayonnaise/chatgpt_mct-mayonnaise.html"
-    },
-    {
-        "title":  "Purple Sweet Potato Brownies",
-        "category":  "Dessert",
-        "description":  "Fudgy, grain-free, low-glycemic purple sweet potato brownies made with just 5 whole ingredients—purple sweet potato, blanched almond flour, raw cacao powder, European-style butter, and allulose—prepared using an Instant Pot steamer basket, Vitamix blender, and convection oven.",
-        "keywords":  "purple sweet potato brownies, gluten-free brownies, keto-friendly brownies, low-glycemic dessert, almond flour brownies, allulose brownies, Instant Pot sweet potato, Vitamix brownies, convection oven baking, 5-ingredient brownies",
-        "image":  "",
-        "path":  "Purple Sweet Potato Brownie/google_Purple_Sweet_Potato_Brownie.html"
-    },
-    {
-        "title":  "Purple Sweet Potato Brownies",
-        "category":  "Dessert",
-        "description":  "Fudgy purple sweet potato brownies made with almond flour, cacao powder, European butter and allulose.",
-        "keywords":  "purple sweet potato brownie, gluten free brownie, almond flour brownie, healthy dessert, allulose dessert, cacao brownie",
-        "image":  "",
-        "path":  "Purple Sweet Potato Brownie/copilot_Purple Sweet Potato Brownie.html"
-    },
-    {
-        "title":  "Salty Turkey Chinese Style (Sichuan Pepper-Salt Turkey)",
-        "category":  "Main Course",
-        "description":  "Chinese-style dry-brined turkey made with Sichuan peppercorns and salt for juicy, flavorful meat.",
-        "keywords":  "turkey, Chinese turkey, Sichuan pepper, dry brine, roast turkey, Thanksgiving",
-        "image":  "",
-        "path":  "Salty turkey Chinese Style/copilot_Salty turkey Chinese Style.html"
-    }
+[
+  {
+    "title": "Almond Flour Carrot Cake",
+    "category": "Dessert",
+    "description": "Moist carrot cake made using blanched almond flour, coconut flour, shredded carrots, European butter, and coconut sugar.",
+    "keywords": [
+      "carrot cake",
+      "almond flour",
+      "coconut flour",
+      "gluten friendly",
+      "healthy dessert",
+      "home baking",
+      "grain free"
+    ],
+    "featured": false,
+    "emoji": "🍽️",
+    "image": "",
+    "path": "Carrot Cake/copilot_Download Carrot Cake.html"
+  },
+  {
+    "title": "Avocado Deviled Eggs",
+    "category": "Appetizer",
+    "description": "A simple, creamy deviled egg filling made by processing cooked egg yolks with ripe avocado, salt, and black pepper. No mayonnaise required.",
+    "keywords": "avocado deviled eggs, avocado devil's egg, boiled eggs, mayonnaise-free, low-carb appetizer, food processor",
+    "featured": false,
+    "emoji": "🍽️",
+    "image": "",
+    "path": "avocado devil's egg/chatgpt_avocado devil's egg.html"
+  },
+  {
+    "title": "Easy Baked Salmon Burger Patties",
+    "category": "Dinner",
+    "description": "Moist and flavorful baked salmon burger patties made from canned pink salmon, eggs, mayonnaise, cassava flour, and seasonings.",
+    "keywords": "salmon burger patties, canned salmon burgers, baked salmon cakes, pink salmon recipe",
+    "featured": false,
+    "emoji": "🍽️",
+    "image": "",
+    "path": "salmon burger patty/salmon burger patty.html"
+  },
+  {
+    "title": "Fudgy Roasted Beet & Cacao Almond Flour Brownies",
+    "category": "Dessert",
+    "description": "Decadent, deeply chocolatey brownies made with roasted red beets, super-fine almond flour, raw cacao powder, European cultured butter, and allulose. Blended smooth in a Vitamix for a velvety, low-carb, gluten-free treat.",
+    "keywords": "beet brownies, almond flour brownies, keto brownies, allulose dessert, cacao brownies, vitamix recipe, gluten-free brownies",
+    "featured": false,
+    "emoji": "🍽️",
+    "image": "",
+    "path": "Beet Brownie/google_Healthy Brownie.html"
+  },
+  {
+    "title": "Healthy Beet & Cacao Brownies",
+    "category": "Dessert",
+    "description": "Fudgy healthy brownies made with almond flour, roasted beet, cacao powder, European butter and allulose.",
+    "keywords": "healthy brownie, beet brownie, almond flour brownie, gluten-free dessert, low sugar brownie",
+    "featured": false,
+    "emoji": "🍽️",
+    "image": "",
+    "path": "Beet Brownie/copilot_Download Healthy Brownie.html"
+  },
+  {
+    "title": "MCT Oil Mayonnaise",
+    "category": "Condiment",
+    "description": "A simple, mild, two-ingredient mayonnaise made with C8/C10 medium-chain triglyceride oil and a pasteurized egg, emulsified with an immersion blender.",
+    "keywords": [
+      "MCT mayonnaise",
+      "MCT oil mayonnaise",
+      "C8 C10 MCT oil",
+      "homemade mayonnaise",
+      "two-ingredient mayonnaise",
+      "egg mayonnaise",
+      "immersion blender recipe",
+      "keto condiment",
+      "low-carbohydrate condiment",
+      "sugar-free mayonnaise"
+    ],
+    "featured": false,
+    "emoji": "🍽️",
+    "image": [],
+    "path": "mct mayonnaise/chatgpt_mct-mayonnaise.html"
+  },
+  {
+    "title": "Purple Sweet Potato Brownies",
+    "category": "Dessert",
+    "description": "Fudgy purple sweet potato brownies made with almond flour, cacao powder, European butter and allulose.",
+    "keywords": [
+      "purple sweet potato brownie",
+      "gluten free brownie",
+      "almond flour brownie",
+      "healthy dessert",
+      "allulose dessert",
+      "cacao brownie"
+    ],
+    "featured": false,
+    "emoji": "🍽️",
+    "image": "",
+    "path": "Purple Sweet Potato Brownie/copilot_Purple Sweet Potato Brownie.html"
+  },
+  {
+    "title": "Purple Sweet Potato Brownies",
+    "category": "Dessert",
+    "description": "Fudgy, grain-free, low-glycemic purple sweet potato brownies made with just 5 whole ingredients—purple sweet potato, blanched almond flour, raw cacao powder, European-style butter, and allulose—prepared using an Instant Pot steamer basket, Vitamix blender, and convection oven.",
+    "keywords": "purple sweet potato brownies, gluten-free brownies, keto-friendly brownies, low-glycemic dessert, almond flour brownies, allulose brownies, Instant Pot sweet potato, Vitamix brownies, convection oven baking, 5-ingredient brownies",
+    "featured": false,
+    "emoji": "🍽️",
+    "image": "",
+    "path": "Purple Sweet Potato Brownie/google_Purple_Sweet_Potato_Brownie.html"
+  },
+  {
+    "title": "Salty Turkey Chinese Style (Sichuan Pepper-Salt Turkey)",
+    "category": "Main Course",
+    "description": "Chinese-style dry-brined turkey made with Sichuan peppercorns and salt for juicy, flavorful meat.",
+    "keywords": [
+      "turkey",
+      "Chinese turkey",
+      "Sichuan pepper",
+      "dry brine",
+      "roast turkey",
+      "Thanksgiving"
+    ],
+    "featured": false,
+    "emoji": "🍽️",
+    "image": "",
+    "path": "Salty turkey Chinese Style/copilot_Salty turkey Chinese Style.html"
+  }
 ]
