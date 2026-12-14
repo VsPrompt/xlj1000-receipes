@@ -19,6 +19,9 @@ jobs:
         with:
           submodules: true
           lfs: false
+      - name:Generate Recipes.json
+        run: |
+          python3 tools/generate-recipe-json.py
       - name: Copy all HTML files recursively
         run: |
           mkdir -p dist
